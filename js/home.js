@@ -7,7 +7,7 @@
     const first = +dateList[0].slice(0, 4), last = +dateList[dateList.length - 1].slice(0, 4);
     const periods = [];
     for (let y = first; y <= last; y++) for (let q = 1; q <= 4; q++) {
-      periods.push({ key: `${y}-Q${q}`, label: "", longLabel: "", firstDate: `${y}-${String(q * 3 - 2).padStart(2, "0")}-01`, counts: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 } });
+      periods.push({ key: `${y}-Q${q}`, label: "", longLabel: "", firstDate: `${y}-${String(q * 3 - 2).padStart(2, "0")}-01`, counts: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 } });
     }
     const byKey = Object.fromEntries(periods.map(p => [p.key, p]));
     keysOf.forEach(([date, keys]) => keys.forEach(k => {
@@ -16,17 +16,18 @@
     }));
     return periods;
   }
-  const series = [1, 2, 3, 4, 5, 6].map(i => ({ id: i, slot: i, label: "" }));
+  const series = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => ({ id: i, slot: i, label: "" }));
   const draw = (id, periods) => {
     const c = document.getElementById(id);
     if (!c) return;
-    const go = () => window.StackChart.draw({ container: c, mini: true, periods, series, visible: new Set([1, 2, 3, 4, 5, 6]) });
+    const go = () => window.StackChart.draw({ container: c, mini: true, periods, series, visible: new Set([1, 2, 3, 4, 5, 6, 7, 8, 9]) });
     go();
     window.addEventListener("resize", go);
   };
 
   if (window.FOMC_DATA) {
-    const map = { "Supply Chain Issues": 1, "Labor Shortage": 2, "Pandemic Impact": 3, "Energy Crisis": 4, "Pent-up Demand": 5, "Russia-Ukraine War": 6 };
+    const map = { "Supply Chain Issues": 1, "Labor Shortage": 2, "Pandemic Impact": 3, "Energy Crisis": 4, "Pent-up Demand": 5, "Russia-Ukraine War": 6,
+                  "Demand Shift": 7, "Loose Monetary Policy": 8, "Supply Shocks (MISC)": 9 };
     const rows = [];
     window.FOMC_DATA.meetings.forEach(m => m.paragraphs.forEach(p => rows.push([m.date, p.narratives])));
     draw("mini-fomc", quarterly(rows, window.FOMC_DATA.meetings.map(m => m.date), map));

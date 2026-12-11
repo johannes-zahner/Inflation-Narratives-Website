@@ -239,22 +239,5 @@
     monthLabel: k => { const p = parse(k + "-01"); return `${MONTHS[p.m - 1]} ${p.y}`; }
   };
 
-  // Two year selects ("from" – "to") that limit the time range of a chart.
-  function yearRange(box, years, onChange) {
-    const opts = () => years.map(y => el("option", { value: String(y) }, String(y)));
-    const from = el("select", { "aria-label": "First year shown" }, opts());
-    const to = el("select", { "aria-label": "Last year shown" }, opts());
-    from.value = String(years[0]);
-    to.value = String(years[years.length - 1]);
-    const fire = changed => {
-      if (+from.value > +to.value) (changed === from ? to : from).value = changed.value;
-      onChange(+from.value, +to.value);
-    };
-    from.addEventListener("change", () => fire(from));
-    to.addEventListener("change", () => fire(to));
-    box.innerHTML = "";
-    box.append(el("span", { class: "range-label", text: "Years" }), from, el("span", { "aria-hidden": "true", text: "–" }), to);
-  }
-
-  window.StackChart = { draw: drawStackChart, renderLegend, renderTable, yearRange, el, swatch, esc, dates };
+  window.StackChart = { draw: drawStackChart, renderLegend, renderTable, el, swatch, esc, dates };
 })();

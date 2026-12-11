@@ -30,24 +30,20 @@
 
   // ---------- State ----------
   const state = {
-    from: +DATA.months[0][0].slice(0, 4),
-    to: +DATA.months[DATA.months.length - 1][0].slice(0, 4),
     mode: "quarter",
     view: "groups",
     visible: new Set(VIEWS.groups.series.map(s => s.id)),
     periods: [],
     selected: null,
     series: null,
-    sort: "prominence",
     shown: PAGE
   };
   const series = () => VIEWS[state.view].series;
   const seriesById = id => series().find(s => s.id === id);
 
-  const YEARS = [...new Set(DATA.months.map(([m]) => +m.slice(0, 4)))];
   function buildPeriods() {
     const map = new Map();
-    DATA.months.filter(([m]) => +m.slice(0, 4) >= state.from && +m.slice(0, 4) <= state.to).forEach(([m]) => {
+    DATA.months.forEach(([m]) => {
       const key = state.mode === "month" ? m : dates.quarterKey(m + "-01");
       if (!map.has(key)) {
         const firstDate = state.mode === "month" ? m + "-01" : `${key.slice(0, 4)}-${String(key.slice(-1) * 3 - 2).padStart(2, "0")}-01`;
@@ -59,7 +55,7 @@
       p.all += monthTotals[m].all;
       p.nar += monthTotals[m].nar;
     });
-    articles.forEach(a => { const p = map.get(state.mode === "month" ? a.month : a.quarter); if (p) p.articles.push(a); });
+    articles.forEach(a => map.get(state.mode === "month" ? a.month : a.quarter).articles.push(a));
     const periods = [...map.values()];
     periods.forEach(p => (p.counts = countsFor(p.articles)));
     return periods;
@@ -126,12 +122,7 @@
     }
   }
 
-  const SORTS = {
-    prominence: { label: "Most prominent first", fn: (a, b) => (b.front - a.front) || (b.print - a.print) || ((a.page || 999) - (b.page || 999)) || a.date.localeCompare(b.date) },
-    oldest:     { label: "Oldest first",          fn: (a, b) => a.date.localeCompare(b.date) },
-    newest:     { label: "Newest first",          fn: (a, b) => b.date.localeCompare(a.date) },
-    narratives: { label: "Most narratives first", fn: (a, b) => (b.narr.length - a.narr.length) || a.date.localeCompare(b.date) }
-  };
+  const chronological = (a, b) => a.date.localeCompare(b.date);
 
   function placement(a) {
     if (a.front) return el("span", { class: "badge" }, "Front page");
@@ -171,16 +162,14 @@
     }
 
     const s = state.series ? seriesById(state.series) : null;
-    const list = p.articles.filter(a => !s || inSeries(a, s)).sort(SORTS[state.sort].fn);
+    const list = p.articles.filter(a => !s || inSeries(a, s)).sort(chronological);
     if (!list.length) {
       detailEl.append(el("p", { class: "empty-note", text: "No article in this period contains an inflation narrative." }));
       return;
     }
 
-    const sortSel = el("select", { "aria-label": "Sort articles", onchange: e => { state.sort = e.target.value; state.shown = PAGE; renderDetail(); } },
-      Object.entries(SORTS).map(([k, v]) => el("option", { value: k, selected: k === state.sort ? "" : null }, v.label)));
     detailEl.append(el("div", { class: "list-tools" },
-      el("span", { class: "muted", text: `${list.length.toLocaleString("en-US")} article${list.length === 1 ? "" : "s"}` }), sortSel));
+      el("span", { class: "muted", text: `${list.length.toLocaleString("en-US")} article${list.length === 1 ? "" : "s"}, in chronological order` })));
 
     const ul = el("ol", { class: "articles" });
     list.slice(0, state.shown).forEach(a => {
@@ -240,13 +229,6 @@
   }
   root.querySelectorAll("[data-role=mode] button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
   root.querySelectorAll("[data-role=view] button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
-  window.StackChart.yearRange(root.querySelector("[data-role=range]"), YEARS, (from, to) => {
-    state.from = from; state.to = to;
-    const h = root.querySelector(".chart-head h3");
-    h.textContent = h.textContent.replace(/\d{4}(–\d{4})?$/, from === to ? `${from}` : `${from}–${to}`);
-    state.periods = buildPeriods();
-    renderChart(); renderTable(); renderDetail();
-  });
 
   // ---------- Init ----------
   state.periods = buildPeriods();

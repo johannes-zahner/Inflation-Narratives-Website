@@ -11,22 +11,23 @@
     { date: "2022-02-24", label: "Russia invades Ukraine" }
   ];
 
-  // "main": the six narratives shown in the paper + the rare ones folded into one series.
-  const MAIN = [
+  // Every narrative that occurs in the press conferences, each as its own series.
+  // Government Spending, Inflation Expectations and Price-Gouging never occur.
+  const SERIES = [
     { id: 1, slot: 1, label: "Supply Chain Issues", keys: ["Supply Chain Issues"] },
     { id: 2, slot: 2, label: "Labor Shortage",      keys: ["Labor Shortage"] },
     { id: 3, slot: 3, label: "Pandemic Impact",     keys: ["Pandemic Impact"] },
     { id: 4, slot: 4, label: "Energy Crisis",       keys: ["Energy Crisis"] },
     { id: 5, slot: 5, label: "Pent-up Demand",      keys: ["Pent-up Demand"] },
     { id: 6, slot: 6, label: "Russia–Ukraine War",  keys: ["Russia-Ukraine War"] },
-    { id: 7, slot: 7, label: "Other (rare)",        keys: ["Demand Shift", "Loose Monetary Policy", "Supply Shocks (MISC)"] }
+    { id: 7, slot: 7, label: "Demand Shift",        keys: ["Demand Shift"] },
+    { id: 8, slot: 8, label: "Monetary Policy",     keys: ["Loose Monetary Policy"] },
+    { id: 9, slot: 9, label: "Supply Shocks (misc.)", keys: ["Supply Shocks (MISC)"] }
   ];
-  const VIEWS = Object.assign({ main: { series: MAIN } }, window.NARRATIVE_VIEWS);
-  const series = () => VIEWS[state.view].series;
+  const series = () => SERIES;
   const seriesById = id => series().find(s => s.id === id);
   const seriesOfKey = k => series().find(s => s.keys.includes(k));
   const slotOfKey = k => (seriesOfKey(k) ? seriesOfKey(k).slot : null);
-  const defaultVisible = view => new Set(VIEWS[view].series.filter(s => !(view === "main" && s.id === 7)).map(s => s.id));
   const transcriptUrl = iso => `https://www.federalreserve.gov/mediacenter/files/FOMCpresconf${iso.replace(/-/g, "")}.pdf`;
 
   function countSeries(meetings) {
@@ -39,7 +40,7 @@
   }
   const sumCounts = c => Object.values(c).reduce((a, b) => a + b, 0);
 
-  function buildAllPeriods(mode) {
+  function buildPeriods(mode) {
     if (mode === "meeting") {
       return DATA.meetings.map(m => ({
         key: m.date, label: dates.short(m.date), longLabel: dates.long(m.date),
@@ -61,16 +62,9 @@
     return out;
   }
 
-  const YEARS = [...new Set(DATA.meetings.map(m => +m.date.slice(0, 4)))];
-  const inRange = p => { const y = +p.firstDate.slice(0, 4); return y >= state.from && y <= state.to; };
-  const buildPeriods = mode => buildAllPeriods(mode).filter(inRange);
-
   const state = {
-    from: YEARS[0],
-    to: YEARS[YEARS.length - 1],
     mode: "meeting",
-    view: "main",
-    visible: defaultVisible("main"),
+    visible: new Set(SERIES.map(s => s.id)),
     periods: [],
     selected: null,
     series: null,
@@ -83,8 +77,7 @@
   const subEl = root.querySelector(".chart-sub");
 
   function renderLegend() {
-    const titles = state.view === "main" ? { 7: "Demand Shift, Monetary Policy and Supply Shocks (misc.): 2 paragraphs each" } : {};
-    window.StackChart.renderLegend(root.querySelector(".legend"), series(), state.visible, () => { renderLegend(); renderChart(); renderTable(); }, titles);
+    window.StackChart.renderLegend(root.querySelector(".legend"), series(), state.visible, () => { renderLegend(); renderChart(); renderTable(); });
   }
 
   function renderChart() {
@@ -210,32 +203,11 @@
     syncControls();
     renderChart(); renderTable(); renderDetail();
   }
-  function setView(view) {
-    if (view === state.view) return;
-    state.view = view;
-    state.visible = defaultVisible(view);
-    state.series = null;
-    state.periods = buildPeriods(state.mode);
-    syncControls();
-    renderLegend(); renderChart(); renderTable(); renderDetail();
-  }
   function syncControls() {
     root.querySelectorAll(".segmented[data-role=mode] button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
-    root.querySelectorAll(".segmented[data-role=view] button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
-    const per = state.mode === "quarter" ? "per quarter" : "per press conference";
-    subEl.textContent = state.view === "groups"
-      ? `Narrative mentions per group, ${per}. A paragraph can contain several narratives.`
-      : `Paragraphs containing each narrative, ${per}`;
+    subEl.textContent = `Paragraphs containing each narrative, ${state.mode === "quarter" ? "per quarter" : "per press conference"}`;
   }
   root.querySelectorAll(".segmented[data-role=mode] button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
-  root.querySelectorAll(".segmented[data-role=view] button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
-  window.StackChart.yearRange(root.querySelector("[data-role=range]"), YEARS, (from, to) => {
-    state.from = from; state.to = to;
-    const h = root.querySelector(".chart-head h3");
-    h.textContent = h.textContent.replace(/\d{4}(–\d{4})?$/, from === to ? `${from}` : `${from}–${to}`);
-    state.periods = buildPeriods(state.mode);
-    renderChart(); renderTable(); renderDetail();
-  });
 
   state.periods = buildPeriods(state.mode);
   state.selected = "2021-12-15"; // the December 2021 press conference discussed in the paper
