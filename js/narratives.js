@@ -16,3 +16,21 @@ window.NARRATIVES = [
 ];
 
 window.NARRATIVE_BY_KEY = Object.fromEntries(window.NARRATIVES.map(n => [n.key, n]));
+
+// Chart views shared by the FOMC and NYT pages: the three groups aggregated ("groups"),
+// or the single narratives of one group ("demand", "supply", "other").
+window.NARRATIVE_VIEWS = (function () {
+  const N = window.NARRATIVES;
+  const keysOf = g => N.filter(n => n.group === g).map(n => n.key);
+  const views = {
+    groups: { series: [
+      { id: "Demand", slot: 1, label: "Demand narratives", keys: keysOf("Demand") },
+      { id: "Supply", slot: 2, label: "Supply narratives", keys: keysOf("Supply") },
+      { id: "Other",  slot: 3, label: "Other narratives",  keys: keysOf("Other") }
+    ] }
+  };
+  [["demand", "Demand"], ["supply", "Supply"], ["other", "Other"]].forEach(([v, g]) => {
+    views[v] = { series: N.filter(n => n.group === g).map((n, i) => ({ id: n.key, slot: i + 1, label: n.label, keys: [n.key] })) };
+  });
+  return views;
+})();

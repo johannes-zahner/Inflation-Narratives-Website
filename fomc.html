@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FOMC narratives · Inflation Narratives</title>
-  <link rel="stylesheet" href="css/style.css?v=2026-12-11e">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-11g">
 </head>
 <body>
 
@@ -34,9 +34,19 @@
           <h3>Inflation narratives in FOMC press conferences, 2019–2024</h3>
           <div class="sub chart-sub">Paragraphs containing each narrative, per press conference</div>
         </div>
-        <div class="segmented" data-role="mode" role="group" aria-label="Time resolution">
-          <button type="button" data-mode="meeting" aria-pressed="true">Per press conference</button>
-          <button type="button" data-mode="quarter" aria-pressed="false">Quarterly</button>
+        <div class="controls">
+          <div class="segmented" data-role="view" role="group" aria-label="Narratives shown">
+            <button type="button" data-view="main" aria-pressed="true">Main narratives</button>
+            <button type="button" data-view="groups" aria-pressed="false">Demand vs. supply</button>
+            <button type="button" data-view="demand" aria-pressed="false">Demand</button>
+            <button type="button" data-view="supply" aria-pressed="false">Supply</button>
+            <button type="button" data-view="other" aria-pressed="false">Other</button>
+          </div>
+          <div class="segmented" data-role="mode" role="group" aria-label="Time resolution">
+            <button type="button" data-mode="meeting" aria-pressed="true">Per press conference</button>
+            <button type="button" data-mode="quarter" aria-pressed="false">Quarterly</button>
+          </div>
+          <div class="range" data-role="range" role="group" aria-label="Time range"></div>
         </div>
       </div>
 
@@ -83,9 +93,9 @@
   </div>
 </footer>
 
-<script src="js/stackchart.js"></script>
-<script src="js/narratives.js"></script>
+<script src="js/stackchart.js?v=2026-12-11g"></script>
+<script src="js/narratives.js?v=2026-12-11f"></script>
 <script src="data/fomc_data.js"></script>
-<script src="js/fomc.js?v=2026-12-11b"></script>
+<script src="js/fomc.js?v=2026-12-11h"></script>
 </body>
 </html>

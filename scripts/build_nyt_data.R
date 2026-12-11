@@ -6,8 +6,9 @@
 #         data/nyt_data.js             monthly totals + metadata of narrative articles (loaded by index.html)
 #
 # Copyright / NYT terms: no article text, no article URLs, no headlines and no bylines are exported.
-# Only date, print placement and word count of articles that contain a narrative, plus the MiniCheck
-# scores. INCLUDE_HEADLINES=true adds headlines and bylines; use it only with NYT's written permission.
+# Only date, print placement and word count of articles that contain a narrative, plus which narratives
+# they contain (binary: MiniCheck score above the threshold; the scores themselves are not exported).
+# INCLUDE_HEADLINES=true adds headlines and bylines; use it only with NYT's written permission.
 #
 # Run from the website root:  Rscript scripts/build_nyt_data.R
 
@@ -51,7 +52,6 @@ write_csv(agg, "data/nyt_monthly_counts.csv")
 
 # --- Article metadata (narrative articles only) ------------------------------
 n <- d[d$any, ]
-sc <- score[d$any, , drop = FALSE]
 pr <- present[d$any, , drop = FALSE]
 clean <- function(x) ifelse(is.na(x), "", trimws(x))
 
@@ -64,7 +64,7 @@ articles <- lapply(seq_len(nrow(n)), function(i) {
     clean(n$print_section[i]),
     if (is.na(n$print_page[i])) 0L else as.integer(n$print_page[i]),
     if (is.na(n$word_count[i])) 0L else as.integer(n$word_count[i]),
-    lapply(idx, function(j) list(j - 1L, round(sc[i, j], 2)))  # [narrative index, score]
+    as.list(unname(idx) - 1L)  # indices of the narratives present
   )
 })
 
@@ -74,7 +74,7 @@ payload <- list(
   narratives = narratives,
   months = lapply(seq_len(nrow(agg)), function(i) list(agg$month[i], agg$inflation_articles[i], agg$narrative_articles[i])),
   totals = as.list(colSums(present)),
-  article_fields = c("date", "headline", "byline", "print_section", "print_page", "word_count", "narratives[[index, score]]"),
+  article_fields = c("date", "headline", "byline", "print_section", "print_page", "word_count", "narratives[index]"),
   articles = articles
 )
 js <- paste0(

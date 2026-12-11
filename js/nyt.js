@@ -12,30 +12,13 @@
   ];
   const PAGE = 20;
 
-  // Views keep at most five series each, so colours stay distinguishable.
-  const VIEWS = {
-    type: {
-      label: "By type",
-      series: [
-        { id: "demand",   slot: 1, label: "Demand",              keys: ["Government Spending", "Loose Monetary Policy", "Pent-up Demand", "Demand Shift"] },
-        { id: "supply",   slot: 2, label: "Supply",              keys: ["Supply Chain Issues", "Labor Shortage", "Energy Crisis", "Supply Shocks (MISC)"] },
-        { id: "pandemic", slot: 3, label: "Pandemic Impact",     keys: ["Pandemic Impact"] },
-        { id: "war",      slot: 4, label: "Russia–Ukraine War",  keys: ["Russia-Ukraine War"] },
-        { id: "other",    slot: 5, label: "Expectations & price-gouging", keys: ["Inflation Expectations", "Price-Gouging"] }
-      ]
-    },
-    demand: { label: "Demand", series: ["Government Spending", "Loose Monetary Policy", "Pent-up Demand", "Demand Shift"] },
-    supply: { label: "Supply", series: ["Supply Chain Issues", "Labor Shortage", "Energy Crisis", "Supply Shocks (MISC)"] },
-    events: { label: "Events & other", series: ["Pandemic Impact", "Russia-Ukraine War", "Inflation Expectations", "Price-Gouging"] }
-  };
-  ["demand", "supply", "events"].forEach(v => {
-    VIEWS[v].series = VIEWS[v].series.map((k, i) => ({ id: k, slot: i + 1, label: NARR[k].label, keys: [k] }));
-  });
+  // Views: the three narrative groups aggregated, or the single narratives of one group (js/narratives.js).
+  const VIEWS = window.NARRATIVE_VIEWS;
 
   // ---------- Articles ----------
   const articles = DATA.articles.map(a => ({
     date: a[0], headline: a[1], byline: a[2], section: a[3], page: a[4], words: a[5],
-    narr: a[6].map(([i, s]) => ({ key: KEYS[i], score: s })),
+    narr: a[6].map(i => ({ key: KEYS[i] })),
     month: a[0].slice(0, 7), quarter: dates.quarterKey(a[0])
   }));
   articles.forEach(a => {
@@ -47,9 +30,11 @@
 
   // ---------- State ----------
   const state = {
+    from: +DATA.months[0][0].slice(0, 4),
+    to: +DATA.months[DATA.months.length - 1][0].slice(0, 4),
     mode: "quarter",
-    view: "type",
-    visible: new Set(VIEWS.type.series.map(s => s.id)),
+    view: "groups",
+    visible: new Set(VIEWS.groups.series.map(s => s.id)),
     periods: [],
     selected: null,
     series: null,
@@ -59,9 +44,10 @@
   const series = () => VIEWS[state.view].series;
   const seriesById = id => series().find(s => s.id === id);
 
+  const YEARS = [...new Set(DATA.months.map(([m]) => +m.slice(0, 4)))];
   function buildPeriods() {
     const map = new Map();
-    DATA.months.forEach(([m]) => {
+    DATA.months.filter(([m]) => +m.slice(0, 4) >= state.from && +m.slice(0, 4) <= state.to).forEach(([m]) => {
       const key = state.mode === "month" ? m : dates.quarterKey(m + "-01");
       if (!map.has(key)) {
         const firstDate = state.mode === "month" ? m + "-01" : `${key.slice(0, 4)}-${String(key.slice(-1) * 3 - 2).padStart(2, "0")}-01`;
@@ -73,7 +59,7 @@
       p.all += monthTotals[m].all;
       p.nar += monthTotals[m].nar;
     });
-    articles.forEach(a => map.get(state.mode === "month" ? a.month : a.quarter).articles.push(a));
+    articles.forEach(a => { const p = map.get(state.mode === "month" ? a.month : a.quarter); if (p) p.articles.push(a); });
     const periods = [...map.values()];
     periods.forEach(p => (p.counts = countsFor(p.articles)));
     return periods;
@@ -205,8 +191,8 @@
         el("div", { class: "a-tags" }, a.narr.map(n => {
           const ser = series().find(x => x.keys.includes(n.key));
           const isActive = s && s.keys.includes(n.key);
-          return el("span", { class: "chip small" + (isActive ? " on" : ""), title: `MiniCheck support probability: ${n.score.toFixed(2)}` },
-            swatch(ser && state.visible.has(ser.id) ? ser.slot : null), NARR[n.key].label, el("span", { class: "n", text: n.score.toFixed(2) }));
+          return el("span", { class: "chip small" + (isActive ? " on" : "") },
+            swatch(ser && state.visible.has(ser.id) ? ser.slot : null), NARR[n.key].label);
         }))
       ));
     });
@@ -220,7 +206,7 @@
       (articles.some(a => a.headline)
         ? "Article texts and links are not reproduced. Shown are bibliographic metadata from the NYT Article Search API. "
         : "Headlines, bylines, article texts and links are not reproduced. Shown are publication date, print placement and word count from the NYT Article Search API. ") +
-      "The number next to each narrative is MiniCheck's support probability. A narrative counts as present above 0.5." }));
+      "A narrative is either present in an article or not: it counts as present if MiniCheck's score for it is above 0.5." }));
   }
 
   // ---------- Controls ----------
@@ -250,10 +236,17 @@
     root.querySelectorAll("[data-role=mode] button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
     root.querySelectorAll("[data-role=view] button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
     root.querySelector(".chart-sub").textContent =
-      `Article mentions per ${state.view === "type" ? "narrative type" : "narrative"}, per ${state.mode}. An article can contain several narratives.`;
+      `Article mentions per ${state.view === "groups" ? "narrative group" : "narrative"}, per ${state.mode}. An article can contain several narratives.`;
   }
   root.querySelectorAll("[data-role=mode] button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
   root.querySelectorAll("[data-role=view] button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+  window.StackChart.yearRange(root.querySelector("[data-role=range]"), YEARS, (from, to) => {
+    state.from = from; state.to = to;
+    const h = root.querySelector(".chart-head h3");
+    h.textContent = h.textContent.replace(/\d{4}(–\d{4})?$/, from === to ? `${from}` : `${from}–${to}`);
+    state.periods = buildPeriods();
+    renderChart(); renderTable(); renderDetail();
+  });
 
   // ---------- Init ----------
   state.periods = buildPeriods();

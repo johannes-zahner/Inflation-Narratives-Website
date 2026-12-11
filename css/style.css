@@ -80,7 +80,7 @@ section > .wrap > h2 { font-size: 28px; margin-bottom: 12px; }
 
 .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; padding: 2px; background: var(--page); }
 .segmented button {
-  font: inherit; font-size: 13px; border: 0; background: transparent; color: var(--ink-2);
+  font: inherit; font-size: 13px; border: 0; background: transparent; color: var(--ink-2); white-space: nowrap;
   padding: 5px 12px; border-radius: 6px; cursor: pointer;
 }
 .segmented button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--border); font-weight: 600; }
@@ -382,4 +382,13 @@ mark.topic-mark { background: transparent; color: inherit; border: 1px solid var
   .x-desc { display: block; }
   .tax-table td, .tax-table tbody th, .tax-table thead th { padding-left: 10px; padding-right: 10px; }
   .tax-detail td { padding-left: 14px; }
+}
+
+@media (max-width: 600px) { .segmented { flex-wrap: wrap; } }
+
+/* Time range */
+.range { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.range select {
+  font: inherit; font-size: 13px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 4px 6px;
 }

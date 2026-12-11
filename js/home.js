@@ -37,7 +37,7 @@
     ["Government Spending", "Loose Monetary Policy", "Pent-up Demand", "Demand Shift"].forEach(k => (map[k] = 1));
     ["Supply Chain Issues", "Labor Shortage", "Energy Crisis", "Supply Shocks (MISC)"].forEach(k => (map[k] = 2));
     map["Pandemic Impact"] = 3; map["Russia-Ukraine War"] = 4; map["Inflation Expectations"] = 5; map["Price-Gouging"] = 5;
-    const rows = window.NYT_DATA.articles.map(a => [a[0], a[6].map(([i]) => K[i])]);
+    const rows = window.NYT_DATA.articles.map(a => [a[0], a[6].map(i => K[i])]);
     draw("mini-nyt", quarterly(rows, window.NYT_DATA.months.map(m => m[0] + "-01"), map));
   }
 })();
