@@ -14,7 +14,7 @@ index.html               home: three entry points
 narratives.html          1. what is a narrative + taxonomy + measurement
 fomc.html                2. FOMC chart + paragraph reader
 nyt.html                 3. NYT chart + article list
-css/style.css            styles (light theme only)
+css/style.css            styles (light + dark)
 js/stackchart.js         shared stacked-bar chart + helpers
 js/narratives.js         narrative taxonomy (Andre et al., 2026)
 js/fomc.js, js/nyt.js    page logic

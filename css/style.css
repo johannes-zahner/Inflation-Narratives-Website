@@ -19,6 +19,24 @@
   --radius: 10px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+    --ink-3: #7a7a7a;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.10);
+    --accent: #6aabf1;
+    --wash: rgba(51, 140, 237, 0.12);
+
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+    --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef;
+  }
+}
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
@@ -315,6 +333,7 @@ mark.topic-mark { background: transparent; color: inherit; border: 1px solid var
 
 /* Step 3: causal graph with linked quote */
 :root { --hl: rgba(37, 125, 224, 0.18); }
+@media (prefers-color-scheme: dark) { :root { --hl: rgba(51, 140, 237, 0.30); } }
 .dag-quote { margin: 0 auto 18px; max-width: 760px; font-size: 17px; line-height: 1.7; }
 /* each topic has its own colour; causes reuse the FOMC chart colours of the matching narrative */
 #dag-demo [data-topic="reopening"] { --c: var(--s3); }  /* Pandemic Impact */
