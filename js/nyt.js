@@ -19,7 +19,7 @@
   const articles = DATA.articles.map(a => ({
     date: a[0], headline: a[1], byline: a[2], section: a[3], page: a[4], words: a[5],
     narr: a[6].map(i => ({ key: KEYS[i] })),
-    month: a[0].slice(0, 7), quarter: dates.quarterKey(a[0])
+    month: a[0].slice(0, 7), quarter: dates.quarterKey(a[0]), year: a[0].slice(0, 4)
   }));
   articles.forEach(a => {
     a.keys = new Set(a.narr.map(n => n.key));
@@ -41,21 +41,24 @@
   const series = () => VIEWS[state.view].series;
   const seriesById = id => series().find(s => s.id === id);
 
+  // Period key of a date (YYYY-MM-DD) at the current resolution.
+  const periodKey = d => (state.mode === "month" ? d.slice(0, 7) : state.mode === "quarter" ? dates.quarterKey(d) : d.slice(0, 4));
+  const UNIT_HEAD = { month: "Month", quarter: "Quarter", year: "Year" };
+
   function buildPeriods() {
     const map = new Map();
     DATA.months.forEach(([m]) => {
-      const key = state.mode === "month" ? m : dates.quarterKey(m + "-01");
+      const key = periodKey(m + "-01");
       if (!map.has(key)) {
-        const firstDate = state.mode === "month" ? m + "-01" : `${key.slice(0, 4)}-${String(key.slice(-1) * 3 - 2).padStart(2, "0")}-01`;
-        const label = state.mode === "month" ? dates.monthLabel(m) : dates.quarterLabel(key);
-        map.set(key, { key, label, longLabel: label, firstDate, months: [], articles: [], all: 0, nar: 0 });
+        const label = state.mode === "month" ? dates.monthLabel(m) : state.mode === "quarter" ? dates.quarterLabel(key) : key;
+        map.set(key, { key, label, longLabel: label, firstDate: m + "-01", months: [], articles: [], all: 0, nar: 0 });
       }
       const p = map.get(key);
       p.months.push(m);
       p.all += monthTotals[m].all;
       p.nar += monthTotals[m].nar;
     });
-    articles.forEach(a => map.get(state.mode === "month" ? a.month : a.quarter).articles.push(a));
+    articles.forEach(a => map.get(a[state.mode]).articles.push(a));
     const periods = [...map.values()];
     periods.forEach(p => (p.counts = countsFor(p.articles)));
     return periods;
@@ -99,7 +102,7 @@
       selected: state.selected,
       selectedSeries: state.series,
       events: EVENTS,
-      periodKeyOf: d => (state.mode === "quarter" ? dates.quarterKey(d) : d.slice(0, 7)),
+      periodKeyOf: periodKey,
       ariaUnit: state.mode,
       tooltipHint: p => `${p.nar.toLocaleString("en-US")} of ${p.all.toLocaleString("en-US")} inflation articles contain a narrative. Click to see them.`,
       onSelect: (k, s) => select(k, s, true)
@@ -107,7 +110,7 @@
   }
 
   function renderTable() {
-    window.StackChart.renderTable(root.querySelector(".data-table"), state.mode === "quarter" ? "Quarter" : "Month", state.periods, series(), state.visible);
+    window.StackChart.renderTable(root.querySelector(".data-table"), UNIT_HEAD[state.mode], state.periods, series(), state.visible);
   }
 
   function select(key, sid, scroll) {
@@ -201,15 +204,13 @@
   // ---------- Controls ----------
   function setMode(mode) {
     if (mode === state.mode) return;
-    const old = state.selected;
+    const old = state.periods.find(p => p.key === state.selected);
     state.mode = mode;
     state.periods = buildPeriods();
     if (old) {
-      if (mode === "quarter") state.selected = dates.quarterKey(old + "-01");
-      else {
-        const q = state.periods.filter(p => dates.quarterKey(p.firstDate) === old);
-        state.selected = q.length ? q.slice().sort((a, b) => b.articles.length - a.articles.length)[0].key : null;
-      }
+      // keep the selection: the period that contains the old one, or the busiest period inside it
+      const inside = state.periods.filter(p => p.months.some(m => old.months.includes(m)));
+      state.selected = inside.length ? inside.slice().sort((x, y) => y.articles.length - x.articles.length)[0].key : null;
     }
     syncButtons(); renderChart(); renderTable(); renderDetail();
   }

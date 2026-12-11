@@ -29,8 +29,29 @@
   const y22 = rows.filter(r => r.m.startsWith("2022"));
   const dem22 = mean(y22, r => r.dem), sup22 = mean(y22, r => r.sup);
   const nd22 = sum(y22, r => r.nd), ns22 = sum(y22, r => r.ns);
-  const highDem = rows.filter(r => r.dem > 1.5);
-  const highDemSup = highDem.filter(r => r.ns > r.nd).length;
+
+  // ---------- Resolution: months, or quarters / years (inflation averaged, mentions summed) ----------
+  const RES = {
+    month:   { unit: "month",   units: "months",   head: "Month",   sub: "Per month. Narrative mentions count each narrative in an article once." },
+    quarter: { unit: "quarter", units: "quarters", head: "Quarter", sub: "Per quarter: inflation averaged over the months, narrative mentions summed." },
+    year:    { unit: "year",    units: "years",    head: "Year",    sub: "Per year: inflation averaged over the months, narrative mentions summed." }
+  };
+  let res = "month";
+  function aggregate(r) {
+    if (r === "month") return rows.map(x => Object.assign({ key: x.m, first: x.m }, x));
+    const map = new Map();
+    rows.forEach(x => {
+      const key = r === "year" ? x.m.slice(0, 4) : dates.quarterKey(x.m + "-01");
+      if (!map.has(key)) map.set(key, { key, first: x.m, label: r === "year" ? key : dates.quarterLabel(key), list: [] });
+      map.get(key).list.push(x);
+    });
+    return [...map.values()].map(p => ({
+      key: p.key, first: p.first, label: p.label,
+      dem: mean(p.list, x => x.dem), sup: mean(p.list, x => x.sup), amb: mean(p.list, x => x.amb),
+      nd: sum(p.list, x => x.nd), ns: sum(p.list, x => x.ns)
+    }));
+  }
+  let data = aggregate(res);
 
   // ---------- Static parts ----------
   const stats = root.querySelector(".stats");
@@ -41,13 +62,21 @@
 
   const notes = {
     series: `The gap is largest in 2022. Supply contributed ${sup22.toFixed(1)} and demand ${dem22.toFixed(1)} percentage points to inflation on average, but the NYT ran ${fmt(ns22)} supply against ${fmt(nd22)} demand narratives.`,
-    dots: `Each month appears twice in each panel: once for demand narratives (blue) and once for supply narratives (orange). In the ${highDem.length} months in which demand-driven inflation exceeded 1.5 percentage points, the NYT ran more supply than demand narratives in ${highDemSup}.`
+    dots: () => {
+      const hi = data.filter(r => r.dem > 1.5), hs = hi.filter(r => r.ns > r.nd).length;
+      const u = RES[res];
+      return `Each ${u.unit} appears twice in each panel: once for demand narratives (blue) and once for supply narratives (orange). ` +
+        `In the ${hi.length} ${hi.length === 1 ? u.unit : u.units} in which demand-driven inflation exceeded 1.5 percentage points${res === "month" ? "" : " on average"}, ` +
+        `the NYT ran more supply than demand narratives in ${hs}.`;
+    }
   };
 
   const table = root.querySelector(".data-table");
   const n2 = v => v.toFixed(2);
-  table.innerHTML = "<thead><tr><th>Month</th><th>Demand-driven inflation (pp)</th><th>Supply-driven inflation (pp)</th><th>Ambiguous (pp)</th><th>NYT demand narratives</th><th>NYT supply narratives</th></tr></thead><tbody>" +
-    rows.map(r => `<tr><td>${esc(r.label)}</td><td>${n2(r.dem)}</td><td>${n2(r.sup)}</td><td>${n2(r.amb)}</td><td>${r.nd}</td><td>${r.ns}</td></tr>`).join("") + "</tbody>";
+  function renderTable() {
+    table.innerHTML = `<thead><tr><th>${RES[res].head}</th><th>Demand-driven inflation (pp)</th><th>Supply-driven inflation (pp)</th><th>Ambiguous (pp)</th><th>NYT demand narratives</th><th>NYT supply narratives</th></tr></thead><tbody>` +
+      data.map(r => `<tr><td>${esc(r.label)}</td><td>${n2(r.dem)}</td><td>${n2(r.sup)}</td><td>${n2(r.amb)}</td><td>${r.nd}</td><td>${r.ns}</td></tr>`).join("") + "</tbody>";
+  }
 
   // ---------- Drawing helpers ----------
   const NS_SVG = "http://www.w3.org/2000/svg";
@@ -74,8 +103,12 @@
   // Y range of the inflation components (both panels and both modes share it).
   const infMin = Math.floor(Math.min(...rows.map(r => Math.min(r.dem, r.sup))));
   const infMax = Math.ceil(Math.max(...rows.map(r => Math.max(r.dem, r.sup))));
-  const cntStep = niceStep(Math.max(...rows.map(r => Math.max(r.nd, r.ns))), 3);
-  const cntMax = Math.ceil(Math.max(...rows.map(r => Math.max(r.nd, r.ns))) / cntStep) * cntStep;
+  let cntStep, cntMax;
+  function countScale() {
+    const top = Math.max(...data.map(r => Math.max(r.nd, r.ns)));
+    cntStep = niceStep(top, 3);
+    cntMax = Math.ceil(top / cntStep) * cntStep;
+  }
 
   function tipHtml(r) {
     return `<div class="t-title">${esc(r.label)}</div>` +
@@ -108,33 +141,36 @@
 
   // ---------- Time series: two stacked panels sharing the time axis ----------
   function drawSeries(W) {
-    const M = { left: 44, right: 14 }, PH = 170, T1 = 30, GAP = 58, T2 = T1 + PH + GAP, H = T2 + PH + 30;
+    const M = { left: cntMax >= 1000 ? 50 : 44, right: 14 }, PH = 170, T1 = 30, GAP = 58, T2 = T1 + PH + GAP, H = T2 + PH + 30;
     const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img",
       "aria-label": "Two line charts over 2011–2024: demand- and supply-driven contributions to PCE inflation, and monthly NYT demand and supply narrative mentions." });
-    const x = linear(0, rows.length - 1, M.left, W - M.right);
+    const x = linear(0, data.length - 1, M.left, W - M.right);
     const y1 = linear(infMin, infMax, T1 + PH, T1);
     const y2 = linear(0, cntMax, T2 + PH, T2);
 
     s.append(svg("text", { class: "panel-title", x: M.left, y: T1 - 14 }, "What drove inflation: contribution to PCE inflation, percentage points"));
-    s.append(svg("text", { class: "panel-title", x: M.left, y: T2 - 14 }, "What the NYT said: narrative mentions per month"));
+    s.append(svg("text", { class: "panel-title", x: M.left, y: T2 - 14 }, `What the NYT said: narrative mentions per ${RES[res].unit}`));
     const g = svg("g");
     axisY(g, y1, infMin, infMax, 1, M.left, W - M.right, v => String(v));
     axisY(g, y2, 0, cntMax, cntStep, M.left, W - M.right, v => fmt(v));
     s.append(g);
 
     // years
-    const years = [...new Set(rows.map(r => r.m.slice(0, 4)))];
+    const years = [...new Set(data.map(r => r.first.slice(0, 4)))];
     const every = (W - M.left - M.right) / years.length < 34 ? 2 : 1;
     years.forEach((yr, j) => {
-      const i0 = rows.findIndex(r => r.m.startsWith(yr));
-      const i1 = rows.length - 1 - rows.slice().reverse().findIndex(r => r.m.startsWith(yr));
+      const i0 = data.findIndex(r => r.first.startsWith(yr));
+      const i1 = data.length - 1 - data.slice().reverse().findIndex(r => r.first.startsWith(yr));
       [T1 + PH, T2 + PH].forEach(base => s.append(svg("line", { class: "ytick", x1: x(i0), x2: x(i0), y1: base, y2: base + 5 })));
       if (j % every === 0) s.append(svg("text", { class: "tick", x: (x(i0) + x(i1)) / 2, y: T2 + PH + 20, "text-anchor": "middle" }, yr));
     });
 
-    const line = (f, scale) => rows.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${scale(f(r)).toFixed(1)}`).join("");
+    const line = (f, scale) => data.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${scale(f(r)).toFixed(1)}`).join("");
     [[r => r.dem, y1, C_DEM], [r => r.sup, y1, C_SUP], [r => r.nd, y2, C_DEM], [r => r.ns, y2, C_SUP]]
-      .forEach(([f, sc, c]) => s.append(svg("path", { class: "r-line", d: line(f, sc), stroke: c })));
+      .forEach(([f, sc, c]) => {
+        s.append(svg("path", { class: "r-line", d: line(f, sc), stroke: c }));
+        if (data.length < 60) data.forEach((r, i) => s.append(svg("circle", { class: "r-pt", cx: x(i), cy: sc(f(r)), r: data.length < 20 ? 3.5 : 2.5, fill: c })));
+      });
 
     // hover: one guide across both panels
     const guide = svg("g", { class: "guide", visibility: "hidden" });
@@ -148,8 +184,8 @@
     const move = e => {
       const b = s.getBoundingClientRect();
       const px = (e.clientX - b.left) * (W / b.width);
-      const i = Math.max(0, Math.min(rows.length - 1, Math.round((px - M.left) / (W - M.left - M.right) * (rows.length - 1))));
-      const r = rows[i], xi = x(i);
+      const i = Math.max(0, Math.min(data.length - 1, Math.round((px - M.left) / (W - M.left - M.right) * (data.length - 1))));
+      const r = data[i], xi = x(i);
       gl.setAttribute("x1", xi); gl.setAttribute("x2", xi);
       dots.forEach(([d, f, sc]) => { d.setAttribute("cx", xi); d.setAttribute("cy", sc(f(r))); });
       guide.setAttribute("visibility", "visible");
@@ -165,7 +201,7 @@
   function drawDots(W) {
     const side = W >= 640;
     const PW = side ? (W - 24) / 2 : W, PH = 260;
-    const M = { left: 44, right: 12, top: 30, bottom: 44 };
+    const M = { left: cntMax >= 1000 ? 58 : 50, right: 12, top: 30, bottom: 44 };
     const H = side ? PH + M.top + M.bottom : 2 * (PH + M.top + M.bottom) + 10;
     const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img",
       "aria-label": "Two dot plots: monthly NYT demand and supply narrative mentions against demand-driven and against supply-driven PCE inflation." });
@@ -184,7 +220,7 @@
       g.append(svg("text", { class: "axis-label", x: (ox + M.left + ox + PW - M.right) / 2, y: oy + M.top + PH + 38, "text-anchor": "middle" }, "Contribution to PCE inflation, percentage points"));
       s.append(g);
       const layer = svg("g");
-      rows.forEach((r, i) => {
+      data.forEach((r, i) => {
         const cx = x(r[key]);
         const d = svg("circle", { class: "dot", cx, cy: y(r.nd), r: 3.6, fill: C_DEM });
         const t = svg("path", { class: "dot", d: triangle(cx, y(r.ns), 4.2), fill: C_SUP });
@@ -193,7 +229,7 @@
       });
       s.append(layer);
     });
-    s.append(svg("text", { class: "axis-label", x: 12, y: M.top + PH / 2, transform: `rotate(-90 12 ${M.top + PH / 2})`, "text-anchor": "middle" }, "Mentions per month"));
+    s.append(svg("text", { class: "axis-label", x: 10, y: M.top + PH / 2, transform: `rotate(-90 10 ${M.top + PH / 2})`, "text-anchor": "middle" }, `Mentions per ${RES[res].unit}`));
 
     // hover: nearest mark, and highlight the same month in both panels
     const hit = svg("rect", { class: "hit", x: 0, y: 0, width: W, height: H });
@@ -210,7 +246,7 @@
         marks.forEach(mk => mk.el.classList.toggle("focus", mk.i === best.i));
         last = best.i;
       }
-      showTip(rows[best.i], best.px * b.width / W, best.py * b.height / H);
+      showTip(data[best.i], best.px * b.width / W, best.py * b.height / H);
     };
     const leave = () => { s.classList.remove("has-focus"); marks.forEach(mk => mk.el.classList.remove("focus")); last = -1; hideTip(); };
     hit.addEventListener("pointermove", move);
@@ -221,6 +257,10 @@
 
   function render() {
     const W = Math.max(300, Math.round(chartEl.clientWidth));
+    data = aggregate(res);
+    countScale();
+    renderTable();
+    root.querySelector(".r-sub").textContent = RES[res].sub;
     chartEl.querySelectorAll("svg").forEach(n => n.remove());
     hideTip();
     chartEl.prepend(mode === "series" ? drawSeries(W) : drawDots(W));
@@ -228,10 +268,12 @@
     const item = (shape, c, text) => el("li", {}, el("span", { class: "r-key " + shape, style: `--c:${c}` }), text);
     if (mode === "series") legend.append(item("line", C_DEM, "Demand-driven inflation · demand narratives"), item("line", C_SUP, "Supply-driven inflation · supply narratives"));
     else legend.append(item("dot", C_DEM, "Demand narratives"), item("tri", C_SUP, "Supply narratives"));
-    noteEl.textContent = notes[mode];
+    noteEl.textContent = typeof notes[mode] === "function" ? notes[mode]() : notes[mode];
     root.querySelectorAll("[data-role=rmode] button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rmode === mode)));
+    root.querySelectorAll("[data-role=rres] button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rres === res)));
   }
   root.querySelectorAll("[data-role=rmode] button").forEach(b => b.addEventListener("click", () => { mode = b.dataset.rmode; render(); }));
+  root.querySelectorAll("[data-role=rres] button").forEach(b => b.addEventListener("click", () => { res = b.dataset.rres; render(); }));
   render();
   let rt;
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 120); });

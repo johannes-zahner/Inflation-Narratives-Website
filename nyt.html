@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NYT narratives · Inflation Narratives</title>
-  <link rel="stylesheet" href="css/style.css?v=2026-12-11l">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-11m">
 </head>
 <body>
 
@@ -45,8 +45,9 @@
             <button type="button" data-view="other" aria-pressed="false">Other</button>
           </div>
           <div class="segmented" data-role="mode" role="group" aria-label="Time resolution">
-            <button type="button" data-mode="quarter" aria-pressed="true">Quarterly</button>
             <button type="button" data-mode="month" aria-pressed="false">Monthly</button>
+            <button type="button" data-mode="quarter" aria-pressed="true">Quarterly</button>
+            <button type="button" data-mode="year" aria-pressed="false">Yearly</button>
           </div>
         </div>
       </div>
@@ -83,11 +84,18 @@
       <div class="chart-head">
         <div>
           <h3>Supply and demand: inflation and NYT narratives, 2011–2024</h3>
-          <div class="sub">Monthly. Narrative mentions count each narrative in an article once.</div>
+          <div class="sub r-sub"></div>
         </div>
-        <div class="segmented" data-role="rmode" role="group" aria-label="Chart type">
-          <button type="button" data-rmode="series" aria-pressed="true">Time series</button>
-          <button type="button" data-rmode="dots" aria-pressed="false">Dot plot</button>
+        <div class="controls">
+          <div class="segmented" data-role="rmode" role="group" aria-label="Chart type">
+            <button type="button" data-rmode="series" aria-pressed="true">Time series</button>
+            <button type="button" data-rmode="dots" aria-pressed="false">Dot plot</button>
+          </div>
+          <div class="segmented" data-role="rres" role="group" aria-label="Time resolution">
+            <button type="button" data-rres="month" aria-pressed="true">Monthly</button>
+            <button type="button" data-rres="quarter" aria-pressed="false">Quarterly</button>
+            <button type="button" data-rres="year" aria-pressed="false">Yearly</button>
+          </div>
         </div>
       </div>
       <ul class="r-legend" aria-label="Legend"></ul>
@@ -134,8 +142,8 @@
 <script src="js/stackchart.js?v=2026-12-11k"></script>
 <script src="js/narratives.js?v=2026-12-11f"></script>
 <script src="data/nyt_data.js?v=2026-12-11i"></script>
-<script src="js/nyt.js?v=2026-12-11k"></script>
+<script src="js/nyt.js?v=2026-12-11m"></script>
 <script src="data/pce_data.js?v=2026-12-11l"></script>
-<script src="js/reality.js?v=2026-12-11l"></script>
+<script src="js/reality.js?v=2026-12-11n"></script>
 </body>
 </html>
