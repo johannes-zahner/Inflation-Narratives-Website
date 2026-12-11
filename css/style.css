@@ -17,6 +17,12 @@
   --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2;
   --s8: #8c5a2b; --s9: #5f6f82;
 
+  /* one colour per narrative, by group: demand = blues/violets, supply = oranges/reds,
+     other = greens (validated: light, adjacent pairs in stack order) */
+  --n-gs: #ad7ff4; --n-lmp: #682dac; --n-pud: #257de0; --n-ds: #52c1fb;
+  --n-sci: #f47230; --n-ls: #962339; --n-ec: #e0ab22; --n-ssm: #ad620c;
+  --n-pi: #00b894; --n-ruw: #266614; --n-ie: #7bce42; --n-pg: #638c2f;
+
   --radius: 10px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -37,6 +43,10 @@
     --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
     --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef;
     --s8: #b37b45; --s9: #8b9bb0;
+
+    --n-gs: #a584dc; --n-lmp: #7a4998; --n-pud: #338ced; --n-ds: #006898;
+    --n-sci: #e76624; --n-ls: #a4435f; --n-ec: #b69b29; --n-ssm: #a85419;
+    --n-pi: #00a888; --n-ruw: #26740b; --n-ie: #10b735; --n-pg: #737c24;
   }
 }
 
@@ -218,6 +228,17 @@ button.chip[aria-pressed="true"] .n { color: inherit; opacity: 0.75; }
 @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
 
 footer { padding: 40px 0 60px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--grid); margin-top: 20px; }
+.foot-meta { margin-top: 8px; }
+.foot-meta a { color: var(--ink-2); }
+
+/* How to cite */
+.cite-card { padding: 20px 22px; }
+.cite-card h3 { margin-top: 20px; }
+.cite-card > p:first-child { margin-top: 0; }
+.cite-list { padding-left: 1.2em; margin: 10px 0 14px; }
+.cite-list li { margin-bottom: 8px; line-height: 1.5; }
+.bibtex { font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--page); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 14px; overflow-x: auto; white-space: pre; margin: 10px 0 0; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
@@ -337,11 +358,11 @@ mark.topic-mark { background: transparent; color: inherit; border: 1px solid var
 :root { --hl: rgba(37, 125, 224, 0.18); }
 @media (prefers-color-scheme: dark) { :root { --hl: rgba(51, 140, 237, 0.30); } }
 .dag-quote { margin: 0 auto 18px; max-width: 760px; font-size: 17px; line-height: 1.7; }
-/* each topic has its own colour; causes reuse the FOMC chart colours of the matching narrative */
-#dag-demo [data-topic="reopening"] { --c: var(--s3); }  /* Pandemic Impact */
-#dag-demo [data-topic="supply"]    { --c: var(--s1); }  /* Supply Chain Issues */
-#dag-demo [data-topic="demand"]    { --c: var(--s5); }  /* Pent-up Demand */
-#dag-demo [data-topic="diseq"]     { --c: var(--s7); }
+/* each topic has its own colour; causes reuse the colours of the matching narrative */
+#dag-demo [data-topic="reopening"] { --c: var(--n-pi); }   /* Pandemic Impact */
+#dag-demo [data-topic="supply"]    { --c: var(--n-sci); }  /* Supply Chain Issues */
+#dag-demo [data-topic="demand"]    { --c: var(--n-pud); }  /* Pent-up Demand */
+#dag-demo [data-topic="diseq"]     { --c: var(--s9); }
 #dag-demo [data-topic="inflation"] { --c: var(--ink-2); }
 .dag-quote .topic {
   cursor: pointer; border-radius: 3px; padding: 0 1px;
@@ -433,3 +454,4 @@ mark.topic-mark { background: transparent; color: inherit; border: 1px solid var
 .tooltip .t-sub { font-size: 12px; color: var(--ink-2); margin-top: 6px; }
 .r-note { font-size: 15px; max-width: 75ch; margin: 12px 0 4px; }
 .reality-chart .r-pt { stroke: var(--surface); stroke-width: 1; }
+.cite-card details summary { cursor: pointer; color: var(--accent); font-size: 14.5px; }

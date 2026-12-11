@@ -32,7 +32,7 @@
 
   // ---------- Resolution: months, or quarters / years (inflation averaged, mentions summed) ----------
   const RES = {
-    month:   { unit: "month",   units: "months",   head: "Month",   sub: "Per month. Narrative mentions count each narrative in an article once." },
+    month:   { unit: "month",   units: "months",   head: "Month",   sub: "Per month. A narrative mention is one narrative in one article." },
     quarter: { unit: "quarter", units: "quarters", head: "Quarter", sub: "Per quarter: inflation averaged over the months, narrative mentions summed." },
     year:    { unit: "year",    units: "years",    head: "Year",    sub: "Per year: inflation averaged over the months, narrative mentions summed." }
   };
@@ -57,24 +57,24 @@
   const stats = root.querySelector(".stats");
   [[`${Math.round(100 * shareSup)}% / ${Math.round(100 * shareDem)}%`, "of PCE inflation was supply- / demand-driven, 2011–2024 average (the rest is ambiguous)"],
    [`${fmt(NS)} / ${fmt(ND)}`, "supply / demand narrative mentions in the NYT, 2011–2024"],
-   [`${(ns22 / nd22).toFixed(1)}×`, `as many supply as demand narratives in 2022, when supply drove ${(sup22 / dem22).toFixed(1)}× as much inflation as demand`]]
+   [`${(ns22 / nd22).toFixed(1)}×`, `as many supply as demand narrative mentions in 2022, when supply drove ${(sup22 / dem22).toFixed(1)}× as much inflation as demand`]]
     .forEach(([v, l]) => stats.append(el("div", { class: "stat" }, el("div", { class: "stat-value", text: v }), el("div", { class: "stat-label", text: l }))));
 
   const notes = {
-    series: `The gap is largest in 2022. Supply contributed ${sup22.toFixed(1)} and demand ${dem22.toFixed(1)} percentage points to inflation on average, but the NYT ran ${fmt(ns22)} supply against ${fmt(nd22)} demand narratives.`,
+    series: `The gap is largest in 2022. Supply contributed ${sup22.toFixed(1)} and demand ${dem22.toFixed(1)} percentage points to inflation on average, but the NYT had ${fmt(ns22)} supply against ${fmt(nd22)} demand narrative mentions.`,
     dots: () => {
       const hi = data.filter(r => r.dem > 1.5), hs = hi.filter(r => r.ns > r.nd).length;
       const u = RES[res];
       return `Each ${u.unit} appears twice in each panel: once for demand narratives (blue) and once for supply narratives (orange). ` +
         `In the ${hi.length} ${hi.length === 1 ? u.unit : u.units} in which demand-driven inflation exceeded 1.5 percentage points${res === "month" ? "" : " on average"}, ` +
-        `the NYT ran more supply than demand narratives in ${hs}.`;
+        `the NYT had more supply than demand narrative mentions in ${hs}.`;
     }
   };
 
   const table = root.querySelector(".data-table");
   const n2 = v => v.toFixed(2);
   function renderTable() {
-    table.innerHTML = `<thead><tr><th>${RES[res].head}</th><th>Demand-driven inflation (pp)</th><th>Supply-driven inflation (pp)</th><th>Ambiguous (pp)</th><th>NYT demand narratives</th><th>NYT supply narratives</th></tr></thead><tbody>` +
+    table.innerHTML = `<thead><tr><th>${RES[res].head}</th><th>Demand-driven inflation (pp)</th><th>Supply-driven inflation (pp)</th><th>Ambiguous (pp)</th><th>NYT demand narrative mentions</th><th>NYT supply narrative mentions</th></tr></thead><tbody>` +
       data.map(r => `<tr><td>${esc(r.label)}</td><td>${n2(r.dem)}</td><td>${n2(r.sup)}</td><td>${n2(r.amb)}</td><td>${r.nd}</td><td>${r.ns}</td></tr>`).join("") + "</tbody>";
   }
 

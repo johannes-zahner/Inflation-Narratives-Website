@@ -11,19 +11,12 @@
     { date: "2022-02-24", label: "Russia invades Ukraine" }
   ];
 
-  // Every narrative that occurs in the press conferences, each as its own series.
+  // Every narrative that occurs in the press conferences, each as its own series, in taxonomy
+  // order (demand, supply, other) and in the narrative's own colour (narratives.js).
   // Government Spending, Inflation Expectations and Price-Gouging never occur.
-  const SERIES = [
-    { id: 1, slot: 1, label: "Supply Chain Issues", keys: ["Supply Chain Issues"] },
-    { id: 2, slot: 2, label: "Labor Shortage",      keys: ["Labor Shortage"] },
-    { id: 3, slot: 3, label: "Pandemic Impact",     keys: ["Pandemic Impact"] },
-    { id: 4, slot: 4, label: "Energy Crisis",       keys: ["Energy Crisis"] },
-    { id: 5, slot: 5, label: "Pent-up Demand",      keys: ["Pent-up Demand"] },
-    { id: 6, slot: 6, label: "Russia–Ukraine War",  keys: ["Russia-Ukraine War"] },
-    { id: 7, slot: 7, label: "Demand Shift",        keys: ["Demand Shift"] },
-    { id: 8, slot: 8, label: "Monetary Policy",     keys: ["Loose Monetary Policy"] },
-    { id: 9, slot: 9, label: "Supply Shocks (misc.)", keys: ["Supply Shocks (MISC)"] }
-  ];
+  const NEVER = ["Government Spending", "Inflation Expectations", "Price-Gouging"];
+  const SERIES = window.NARRATIVES.filter(n => !NEVER.includes(n.key))
+    .map((n, i) => ({ id: i + 1, slot: n.slot, label: n.label, keys: [n.key] }));
   const series = () => SERIES;
   const seriesById = id => series().find(s => s.id === id);
   const seriesOfKey = k => series().find(s => s.keys.includes(k));
@@ -205,7 +198,7 @@
   }
   function syncControls() {
     root.querySelectorAll(".segmented[data-role=mode] button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
-    subEl.textContent = `Paragraphs containing each narrative, ${state.mode === "quarter" ? "per quarter" : "per press conference"}`;
+    subEl.textContent = `Narrative mentions (paragraphs containing each narrative), ${state.mode === "quarter" ? "per quarter" : "per press conference"}`;
   }
   root.querySelectorAll(".segmented[data-role=mode] button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
 

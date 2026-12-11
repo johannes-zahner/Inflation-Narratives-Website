@@ -2,7 +2,8 @@
 //
 // drawStackChart(opts) re-renders the chart into opts.container. Options:
 //   periods      [{ key, label, longLabel, firstDate: "YYYY-MM-DD", counts: { [seriesId]: n } }]
-//   series       [{ id, label, slot }]  stack order bottom -> top; slot = CSS colour var --s<slot>
+//   series       [{ id, label, slot }]  stack order bottom -> top; slot = CSS colour var --s<slot> (number)
+//                or --<slot> (string, e.g. "n-sci" for one narrative)
 //   visible      Set of series ids to draw
 //   selected     period key or null;  selectedSeries: series id or null
 //   events       [{ date, label }]  vertical markers
@@ -19,6 +20,8 @@
     return n;
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const cssVar = slot => (typeof slot === "number" ? `var(--s${slot})` : `var(--${slot})`);
 
   function niceStep(max) {
     const raw = max / 4;
@@ -39,7 +42,7 @@
     const iw = W - M.left - M.right, ih = H - M.top - M.bottom;
     const periods = o.periods;
     const vis = o.series.filter(s => o.visible.has(s.id));
-    const color = s => `var(--s${s.slot})`;
+    const color = s => cssVar(s.slot);
 
     const totals = periods.map(p => vis.reduce((a, s) => a + (p.counts[s.id] || 0), 0));
     const maxTot = Math.max(4, ...totals);
@@ -209,7 +212,7 @@
     kids.flat().forEach(c => c != null && n.append(c));
     return n;
   }
-  const swatch = slot => el("span", { class: "swatch", style: slot ? `background:var(--s${slot})` : "box-shadow: inset 0 0 0 1.5px var(--ink-3)" });
+  const swatch = slot => el("span", { class: "swatch", style: slot ? `background:${cssVar(slot)}` : "box-shadow: inset 0 0 0 1.5px var(--ink-3)" });
 
   function renderLegend(ul, series, visible, onChange, titles = {}) {
     ul.innerHTML = "";

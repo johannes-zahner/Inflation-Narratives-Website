@@ -226,7 +226,7 @@
     root.querySelectorAll("[data-role=mode] button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
     root.querySelectorAll("[data-role=view] button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
     root.querySelector(".chart-sub").textContent =
-      `Article mentions per ${state.view === "groups" ? "narrative group" : "narrative"}, per ${state.mode}. An article can contain several narratives.`;
+      `Narrative mentions per ${state.view === "groups" ? "narrative group" : "narrative"}, per ${state.mode}. A mention is one narrative in one article; an article can contain several.`;
   }
   root.querySelectorAll("[data-role=mode] button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
   root.querySelectorAll("[data-role=view] button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
