@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NYT narratives · Inflation Narratives</title>
-  <link rel="stylesheet" href="css/style.css?v=2026-12-11k">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-11l">
 </head>
 <body>
 
@@ -70,6 +70,43 @@
   </div>
 </section>
 
+<section id="reality">
+  <div class="wrap">
+    <h2>Coverage vs. reality</h2>
+    <p class="section-intro">
+      Did the NYT explain inflation with supply because supply drove it? The Federal Reserve Bank of San Francisco
+      splits PCE inflation into a demand-driven, a supply-driven and an ambiguous part. Here it is next to how often
+      the NYT used demand and supply narratives.
+    </p>
+    <div class="stats"></div>
+    <div class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>Supply and demand: inflation and NYT narratives, 2011–2024</h3>
+          <div class="sub">Monthly. Narrative mentions count each narrative in an article once.</div>
+        </div>
+        <div class="segmented" data-role="rmode" role="group" aria-label="Chart type">
+          <button type="button" data-rmode="series" aria-pressed="true">Time series</button>
+          <button type="button" data-rmode="dots" aria-pressed="false">Dot plot</button>
+        </div>
+      </div>
+      <ul class="r-legend" aria-label="Legend"></ul>
+      <div class="reality-chart">
+        <div class="tooltip" role="status" aria-live="polite"></div>
+      </div>
+      <p class="r-note"></p>
+      <div class="chart-foot">
+        <span>Inflation: <a href="https://www.frbsf.org/research-and-insights/data-and-indicators/supply-and-demand-driven-pce-inflation/" target="_blank" rel="noopener">Federal Reserve Bank of San Francisco, Supply- and Demand-Driven PCE Inflation</a> (headline, year over year; the ambiguous part is not shown).
+          NYT: demand narratives are Government Spending, Monetary Policy, Pent-up Demand and Demand Shift; supply narratives are Supply Chain Issues, Labor Shortage, Energy Crisis and Supply Shocks (misc.).</span>
+        <details>
+          <summary>Show data table</summary>
+          <div class="table-scroll"><table class="data-table"></table></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <div class="two-col">
@@ -98,5 +135,7 @@
 <script src="js/narratives.js?v=2026-12-11f"></script>
 <script src="data/nyt_data.js?v=2026-12-11i"></script>
 <script src="js/nyt.js?v=2026-12-11k"></script>
+<script src="data/pce_data.js?v=2026-12-11l"></script>
+<script src="js/reality.js?v=2026-12-11l"></script>
 </body>
 </html>

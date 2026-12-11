@@ -23,7 +23,9 @@ data/fomc_data.js        FOMC paragraphs with narrative codes (generated)
 data/fomc_paragraphs.csv same, as CSV (generated, downloadable)
 data/nyt_data.js         NYT monthly totals + metadata of narrative articles (generated)
 data/nyt_monthly_counts.csv monthly counts per narrative (generated, downloadable)
-scripts/build_fomc_data.R, scripts/build_nyt_data.R  regenerate the data files
+data/pce_data.js         SF Fed supply-/demand-driven PCE inflation, 2011–2024 (generated)
+js/reality.js            NYT page: coverage vs. reality (time series / dot plot)
+scripts/build_*.R        regenerate the data files (FOMC, NYT, PCE)
 ```
 
 ## Run locally
@@ -39,9 +41,10 @@ python3 -m http.server 8000
 ```
 Rscript scripts/build_fomc_data.R
 Rscript scripts/build_nyt_data.R
+Rscript scripts/build_pce_data.R
 ```
 
-Source paths can be overridden with `FOMC_MANUAL_CSV` and `NYT_NARRATIVE_CSV`.
+Source paths can be overridden with `FOMC_MANUAL_CSV`, `NYT_NARRATIVE_CSV` and `PCE_XLSX`.
 
 ## Copyright
 
