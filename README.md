@@ -45,12 +45,11 @@ Source paths can be overridden with `FOMC_MANUAL_CSV` and `NYT_NARRATIVE_CSV`.
 
 ## Copyright
 
-The NYT data contain no article text, no article links, no headlines and no bylines. For each article
-with a narrative they hold only the publication date, print placement, word count and which narratives it
-contains (binary, MiniCheck score above 0.5; the scores themselves are not exported).
-The NYT Terms of Service count metadata as "Content" and bar passing on data sets that contain it
-without written consent. `INCLUDE_HEADLINES=true Rscript scripts/build_nyt_data.R` adds headlines and
-bylines; use it only with NYT's written permission.
+The NYT data contain no article text, no article links and no bylines. For each article with a narrative
+they hold the headline, publication date, print placement and word count from the NYT Article Search API,
+and which narratives it contains (binary, MiniCheck score above 0.5; the scores themselves are not exported).
+`INCLUDE_HEADLINES=false Rscript scripts/build_nyt_data.R` drops the headlines; `INCLUDE_BYLINES=true` adds bylines.
+Data provided by The New York Times.
 
 ## GitHub Pages
 

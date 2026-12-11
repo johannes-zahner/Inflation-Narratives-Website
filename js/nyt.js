@@ -204,8 +204,8 @@
     }
     detailEl.append(el("p", { class: "fineprint", text:
       (articles.some(a => a.headline)
-        ? "Article texts and links are not reproduced. Shown are bibliographic metadata from the NYT Article Search API. "
-        : "Headlines, bylines, article texts and links are not reproduced. Shown are publication date, print placement and word count from the NYT Article Search API. ") +
+        ? "Headline, publication date, print placement and word count: data provided by The New York Times (Article Search API). Article texts are not reproduced. "
+        : "Article texts and headlines are not reproduced. Publication date, print placement and word count: data provided by The New York Times (Article Search API). ") +
       "A narrative is either present in an article or not: it counts as present if MiniCheck's score for it is above 0.5." }));
   }
 

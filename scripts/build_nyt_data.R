@@ -5,10 +5,10 @@
 # Output: data/nyt_monthly_counts.csv  monthly counts per narrative (downloadable)
 #         data/nyt_data.js             monthly totals + metadata of narrative articles (loaded by index.html)
 #
-# Copyright / NYT terms: no article text, no article URLs, no headlines and no bylines are exported.
-# Only date, print placement and word count of articles that contain a narrative, plus which narratives
-# they contain (binary: MiniCheck score above the threshold; the scores themselves are not exported).
-# INCLUDE_HEADLINES=true adds headlines and bylines; use it only with NYT's written permission.
+# Copyright / NYT terms: no article text, no article URLs and no bylines are exported. For articles that
+# contain a narrative: headline, date, print placement and word count (all from the NYT Article Search API),
+# plus which narratives they contain (binary: MiniCheck score above the threshold; scores are not exported).
+# INCLUDE_HEADLINES=false drops the headlines; INCLUDE_BYLINES=true adds the bylines.
 #
 # Run from the website root:  Rscript scripts/build_nyt_data.R
 
@@ -22,7 +22,8 @@ src <- Sys.getenv(
   "NYT_NARRATIVE_CSV",
   "/Users/johanneszahner/Research/Narratives NYT/_Paper 2 - Description/02 - Data/2026-03/nyt_par_clean_df.csv"
 )
-include_headlines <- tolower(Sys.getenv("INCLUDE_HEADLINES", "false")) == "true"
+include_headlines <- tolower(Sys.getenv("INCLUDE_HEADLINES", "true")) == "true"
+include_bylines <- tolower(Sys.getenv("INCLUDE_BYLINES", "false")) == "true"
 threshold <- 0.5  # article-level narrative present if max paragraph support probability > 0.5
 
 narratives <- c(
@@ -60,7 +61,7 @@ articles <- lapply(seq_len(nrow(n)), function(i) {
   list(
     n$day[i],
     if (include_headlines) clean(n$headline[i]) else "",
-    if (include_headlines) clean(n$author[i]) else "",
+    if (include_bylines) clean(n$author[i]) else "",
     clean(n$print_section[i]),
     if (is.na(n$print_page[i])) 0L else as.integer(n$print_page[i]),
     if (is.na(n$word_count[i])) 0L else as.integer(n$word_count[i]),
