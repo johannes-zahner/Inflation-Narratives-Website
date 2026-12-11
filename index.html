@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inflation Narratives: from the Fed to the News</title>
+  <meta name="description" content="How the Federal Reserve and the New York Times explain rising inflation. Data from Bethmage & Zahner (2026).">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-11d">
+</head>
+<body>
+
+<header class="wrap site-nav">
+  <a class="brand" href="index.html">Inflation Narratives</a>
+  <nav>
+    <a href="narratives.html">What are narratives?</a>
+    <a href="fomc.html">FOMC</a>
+    <a href="nyt.html">New York Times</a>
+  </nav>
+</header>
+
+<div class="wrap hero">
+  <div class="eyebrow">Bethmage &amp; Zahner · 2026</div>
+  <h1>Why are prices rising? Who says so?</h1>
+  <p class="lede">
+    When inflation rises, central bankers and journalists don’t only report the numbers. They explain them.
+    We measure those explanations, the <em>inflation narratives</em>, in Federal Reserve press conferences
+    and in the <em>New York Times</em>.
+  </p>
+</div>
+
+<section class="home">
+  <div class="wrap home-grid">
+
+    <a class="card home-card" href="narratives.html">
+      <div class="home-num">1</div>
+      <h2>What are inflation narratives?</h2>
+      <p>A narrative is a causal story: it says <em>why</em> prices are rising. Twelve such stories, from supply chains to price-gouging, and how we measure them.</p>
+      <div class="home-example">“The recently tight labor market raised wages and, in turn, pushed up consumer price inflation.”</div>
+      <span class="home-link">Read the explainer →</span>
+    </a>
+
+    <a class="card home-card" href="fomc.html">
+      <div class="home-num">2</div>
+      <h2>The Federal Reserve</h2>
+      <p>Every paragraph of every FOMC press conference since 2019, hand-coded. Click through the press conferences and read how the Fed explained inflation.</p>
+      <div class="mini-chart" id="mini-fomc"></div>
+      <div class="home-stats"><span><strong>49</strong> press conferences</span><span><strong>723</strong> paragraphs</span></div>
+      <span class="home-link">Explore FOMC narratives →</span>
+    </a>
+
+    <a class="card home-card" href="nyt.html">
+      <div class="home-num">3</div>
+      <h2>The New York Times</h2>
+      <p>Every inflation-related NYT article from 2011 to 2024, classified with a fact-checking language model. Which stories did the media tell?</p>
+      <div class="mini-chart" id="mini-nyt"></div>
+      <div class="home-stats"><span><strong>38,748</strong> articles</span><span><strong>7.5%</strong> with a narrative</span></div>
+      <span class="home-link">Explore NYT narratives →</span>
+    </a>
+
+  </div>
+</section>
+
+<section id="papers">
+  <div class="wrap">
+    <h2>The papers</h2>
+    <div class="two-col">
+      <div class="card">
+        <div class="paper">
+          <div class="title">Tracing the Spread of Inflation Narratives: The Transmission of FOMC Communication to Household Expectations via the Media</div>
+          <div class="muted">Eleftherios Bethmage &amp; Johannes Zahner, 2026</div>
+        </div>
+        <p>FOMC inflation narratives travel through the media to households. Each additional FOMC narrative raises household inflation expectations by about half a percentage point through the media channel.</p>
+      </div>
+      <div class="card">
+        <div class="paper">
+          <div class="title">Four Facts about Inflation Narratives in the Media: Evidence from the New York Times</div>
+          <div class="muted">Eleftherios Bethmage &amp; Johannes Zahner, 2026</div>
+        </div>
+        <p>News coverage tilts toward supply-side explanations, but household expectations respond mainly to demand-side narratives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Eleftherios Bethmage (Goethe University Frankfurt) &amp; Johannes Zahner (Leibniz University Hannover).
+    Narrative taxonomy following Andre et al. (2026).
+  </div>
+</footer>
+
+<script src="js/stackchart.js"></script>
+<script src="data/fomc_data.js"></script>
+<script src="data/nyt_data.js?v=2026-12-11"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

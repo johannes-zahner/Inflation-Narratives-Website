@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NYT narratives · Inflation Narratives</title>
+  <link rel="stylesheet" href="css/style.css?v=2026-12-11d">
+</head>
+<body>
+
+<header class="wrap site-nav">
+  <a class="brand" href="index.html">Inflation Narratives</a>
+  <nav>
+    <a href="narratives.html">What are narratives?</a>
+    <a href="fomc.html">FOMC</a>
+    <a href="nyt.html" aria-current="page">New York Times</a>
+  </nav>
+</header>
+
+<div class="wrap hero hero-sub">
+  <div class="eyebrow">3 · The New York Times</div>
+  <h1>How the media explained rising inflation</h1>
+  <p class="lede">
+    We classified every inflation-related <em>New York Times</em> article from 2011 to 2024.
+    Most articles only mention inflation. A small share explains it, and those explanations surged in 2021–2022.
+    <strong>Click a bar</strong> to see the articles behind it.
+  </p>
+</div>
+
+<section id="nyt" class="tight">
+  <div class="wrap">
+    <div class="stats"></div>
+
+    <div class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>Inflation narratives in the New York Times, 2011–2024</h3>
+          <div class="sub chart-sub"></div>
+        </div>
+        <div class="controls">
+          <div class="segmented" data-role="view" role="group" aria-label="Narratives shown">
+            <button type="button" data-view="type" aria-pressed="true">By type</button>
+            <button type="button" data-view="demand" aria-pressed="false">Demand</button>
+            <button type="button" data-view="supply" aria-pressed="false">Supply</button>
+            <button type="button" data-view="events" aria-pressed="false">Events &amp; other</button>
+          </div>
+          <div class="segmented" data-role="mode" role="group" aria-label="Time resolution">
+            <button type="button" data-mode="quarter" aria-pressed="true">Quarterly</button>
+            <button type="button" data-mode="month" aria-pressed="false">Monthly</button>
+          </div>
+        </div>
+      </div>
+
+      <ul class="legend" aria-label="Narratives (click to show or hide)"></ul>
+
+      <div class="chart">
+        <div class="tooltip" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="chart-foot">
+        <span>Source: 38,748 inflation-related NYT articles (NYT Article Search API), narratives classified with MiniCheck at a 0.5 threshold.</span>
+        <details>
+          <summary>Show data table</summary>
+          <div class="table-scroll"><table class="data-table"></table></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="card detail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="two-col">
+      <div class="card">
+        <h3>The data</h3>
+        <p>Monthly counts of inflation-related articles, articles with a narrative, and articles per narrative, January 2011 to December 2024.</p>
+        <a class="btn" href="data/nyt_monthly_counts.csv" download>Download monthly CSV</a>
+      </div>
+      <div class="card">
+        <h3>The finding</h3>
+        <p>Supply and demand forces drove U.S. inflation about equally in this period, yet NYT coverage tilts toward supply-side explanations. Household expectations, however, react mainly to demand-side narratives.</p>
+        <p class="muted">Bethmage &amp; Zahner (2026), <em>Four Facts about Inflation Narratives in the Media</em>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Eleftherios Bethmage (Goethe University Frankfurt) &amp; Johannes Zahner (Leibniz University Hannover).
+    Article metadata via the NYT Article Search API. Headlines and article texts are not reproduced.
+  </div>
+</footer>
+
+<script src="js/stackchart.js"></script>
+<script src="js/narratives.js"></script>
+<script src="data/nyt_data.js?v=2026-12-11"></script>
+<script src="js/nyt.js?v=2026-12-11b"></script>
+</body>
+</html>

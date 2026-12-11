@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What are inflation narratives? · Inflation Narratives</title>
+  <link rel="stylesheet" href="css/style.css?v=2026-12-11d">
+</head>
+<body>
+
+<header class="wrap site-nav">
+  <a class="brand" href="index.html">Inflation Narratives</a>
+  <nav>
+    <a href="narratives.html" aria-current="page">What are narratives?</a>
+    <a href="fomc.html">FOMC</a>
+    <a href="nyt.html">New York Times</a>
+  </nav>
+</header>
+
+<div class="wrap hero hero-sub">
+  <div class="eyebrow">1 · Concept</div>
+  <h1>What is an inflation narrative?</h1>
+  <p class="lede">
+    A narrative is a story told to make sense of the data. For inflation, it is a causal explanation:
+    <em>prices are rising because …</em>
+  </p>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Step 1</div>
+    <h2>What is an economic topic?</h2>
+    <p class="section-intro">
+      A topic is an economic concept, such as inflation, interest rates or the financial crisis.
+      The same topic can be expressed in different words: “rising prices”, “CPI” and “inflationary pressure” all refer to inflation.
+    </p>
+    <div class="card topic-demo">
+      <div class="topic-terms" aria-label="Words for the topic inflation">
+        <span class="term">rising prices</span><span class="term">CPI</span><span class="term">inflationary pressure</span>
+      </div>
+      <div class="topic-arrow" aria-hidden="true">→</div>
+      <div class="topic-box">Inflation</div>
+    </div>
+    <p class="section-intro">
+      A text can mention several topics without saying how they are connected:
+    </p>
+    <div class="card example-card">
+      <div class="label">Two topics, no link between them</div>
+      <blockquote>“In today’s policy brief, the Governor will discuss recent trends in <mark class="topic-mark">inflation</mark> and the extraordinarily tight <mark class="topic-mark">labor market</mark>.”</blockquote>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Step 2</div>
+    <h2>What is an economic narrative?</h2>
+    <blockquote class="epigraph">
+      “A narrative is a special kind of story […] told with the intention to understand the world and to interpret some data, event or action.”
+      <cite>Roos and Reccius (2024), Narratives in economics, <em>Journal of Economic Surveys</em></cite>
+    </blockquote>
+    <p class="section-intro">
+      A story puts topics in time order. A narrative adds the cause: it says <em>why</em> one thing led to another.
+      Knowing the cause lets people predict what comes next, so narratives shape expectations.
+    </p>
+    <div class="ladder">
+      <div class="card">
+        <div class="label">Topics</div>
+        <p>Concepts, side by side</p>
+        <blockquote>inflation · interest rates</blockquote>
+      </div>
+      <div class="card">
+        <div class="label">Story</div>
+        <p>Topics in time order</p>
+        <blockquote>“Inflation rose and then interest rates rose.”</blockquote>
+      </div>
+      <div class="card is-narrative">
+        <div class="label">Narrative</div>
+        <p>Topics linked by a cause</p>
+        <blockquote>“The recently tight labor market raised wages and, in turn, pushed up consumer price inflation.”</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Step 3</div>
+    <h2>Narratives are causal chains</h2>
+    <p class="section-intro">
+      In December 2021, Fed Chair Jerome Powell explained rising inflation like this. Drawn as a graph, each box is a topic
+      and each link says which topic causes which. Each color marks one topic, in the graph and in his words. <strong>Click a box</strong> to pick out one topic.
+    </p>
+    <div class="card dag-card" id="dag-demo">
+      <blockquote class="dag-quote">
+        “<span class="topic" data-topic="diseq">Supply and demand imbalances</span> related to <span class="topic" data-topic="reopening">the pandemic and [to] the reopening of the economy</span>
+        have continued to contribute to <span class="topic" data-topic="inflation">elevated levels of inflation</span>. In particular,
+        <span class="topic" data-topic="supply">bottlenecks and supply constraints</span> are limiting how quickly production can respond to
+        <span class="topic" data-topic="demand">higher demand</span> in the near term.”
+        <cite>Jerome Powell, FOMC press conference, 15 December 2021</cite>
+      </blockquote>
+      <svg class="dag dag-h" viewBox="0 0 760 200" role="group" aria-label="Causal graph: pandemic reopening leads to supply bottlenecks and elevated demand, which cause market disequilibrium, which raises inflation. Each box is a button.">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="dag-head"/>
+          </marker>
+        </defs>
+        <g class="dag-edges">
+          <path d="M150,100 C200,100 210,45 262,45" marker-end="url(#arrow)"/>
+          <path d="M150,100 C200,100 210,155 262,155" marker-end="url(#arrow)"/>
+          <path d="M408,45 C455,45 455,100 500,100" marker-end="url(#arrow)"/>
+          <path d="M408,155 C455,155 455,100 500,100" marker-end="url(#arrow)"/>
+          <path d="M630,100 L652,100" marker-end="url(#arrow)"/>
+        </g>
+        <g class="dag-nodes">
+          <g class="dag-node" data-topic="reopening" role="button" tabindex="0" aria-pressed="false" aria-label="Pandemic reopening">
+            <rect x="10" y="74" width="140" height="52" rx="8"/><text x="80" y="96">Pandemic</text><text x="80" y="114">reopening</text></g>
+          <g class="dag-node" data-topic="supply" role="button" tabindex="0" aria-pressed="false" aria-label="Supply bottlenecks">
+            <rect x="264" y="19" width="144" height="52" rx="8"/><text x="336" y="41">Supply</text><text x="336" y="59">bottlenecks</text></g>
+          <g class="dag-node" data-topic="demand" role="button" tabindex="0" aria-pressed="false" aria-label="Elevated demand">
+            <rect x="264" y="129" width="144" height="52" rx="8"/><text x="336" y="151">Elevated</text><text x="336" y="169">demand</text></g>
+          <g class="dag-node" data-topic="diseq" role="button" tabindex="0" aria-pressed="false" aria-label="Market disequilibrium">
+            <rect x="502" y="74" width="128" height="52" rx="8"/><text x="566" y="96">Market</text><text x="566" y="114">disequilibrium</text></g>
+          <g class="dag-node dag-outcome" data-topic="inflation" role="button" tabindex="0" aria-pressed="false" aria-label="Rising inflation">
+            <rect x="654" y="74" width="96" height="52" rx="8"/><text x="702" y="96">Rising</text><text x="702" y="114">inflation</text></g>
+        </g>
+      </svg>
+      <svg class="dag dag-v" viewBox="0 0 360 400" role="group" aria-label="Causal graph: pandemic reopening leads to supply bottlenecks and elevated demand, which cause market disequilibrium, which raises inflation. Each box is a button.">
+        <defs>
+          <marker id="arrow-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="dag-head"/>
+          </marker>
+        </defs>
+        <g class="dag-edges">
+          <path d="M180,62 C180,92 85,86 85,116" marker-end="url(#arrow-v)"/>
+          <path d="M180,62 C180,92 275,86 275,116" marker-end="url(#arrow-v)"/>
+          <path d="M85,170 C85,200 180,194 180,224" marker-end="url(#arrow-v)"/>
+          <path d="M275,170 C275,200 180,194 180,224" marker-end="url(#arrow-v)"/>
+          <path d="M180,278 L180,322" marker-end="url(#arrow-v)"/>
+        </g>
+        <g class="dag-nodes">
+          <g class="dag-node" data-topic="reopening" role="button" tabindex="0" aria-pressed="false" aria-label="Pandemic reopening">
+            <rect x="110" y="10" width="140" height="52" rx="8"/><text x="180" y="32">Pandemic</text><text x="180" y="50">reopening</text></g>
+          <g class="dag-node" data-topic="supply" role="button" tabindex="0" aria-pressed="false" aria-label="Supply bottlenecks">
+            <rect x="10" y="118" width="150" height="52" rx="8"/><text x="85" y="140">Supply</text><text x="85" y="158">bottlenecks</text></g>
+          <g class="dag-node" data-topic="demand" role="button" tabindex="0" aria-pressed="false" aria-label="Elevated demand">
+            <rect x="200" y="118" width="150" height="52" rx="8"/><text x="275" y="140">Elevated</text><text x="275" y="158">demand</text></g>
+          <g class="dag-node" data-topic="diseq" role="button" tabindex="0" aria-pressed="false" aria-label="Market disequilibrium">
+            <rect x="105" y="226" width="150" height="52" rx="8"/><text x="180" y="248">Market</text><text x="180" y="266">disequilibrium</text></g>
+          <g class="dag-node dag-outcome" data-topic="inflation" role="button" tabindex="0" aria-pressed="false" aria-label="Rising inflation">
+            <rect x="125" y="324" width="110" height="52" rx="8"/><text x="180" y="346">Rising</text><text x="180" y="364">inflation</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="taxonomy">
+  <div class="wrap">
+    <h2>Twelve ways to explain inflation</h2>
+    <p class="section-intro">
+      We use the twelve inflation narratives of
+      <a href="https://doi.org/10.1093/restud/rdag014">Andre et al. (2026)</a>,
+      who asked U.S. households and experts why inflation rose. The Fed never used three of them. The New York Times used all twelve.
+      <strong>Click a narrative</strong> to read an example from the NYT.
+    </p>
+    <div class="card tax-card">
+      <table class="tax-table" id="tax-table">
+        <thead>
+          <tr>
+            <th scope="col">Narrative</th>
+            <th scope="col" class="col-desc">Inflation rose because of …</th>
+            <th scope="col" class="num" title="Paragraphs in 49 FOMC press conferences, 2019–2024 (723 paragraphs in total)">FOMC paragraphs</th>
+            <th scope="col" class="num" title="Inflation-related NYT articles, 2011–2024 (38,748 in total)">NYT articles</th>
+          </tr>
+        </thead>
+      </table>
+    </div>
+    <p class="fineprint tax-note">
+      FOMC: hand-coded paragraphs of 49 press-conference opening statements, 2019–2024 (723 paragraphs).
+      NYT: inflation-related articles 2011–2024 (38,748 articles) in which MiniCheck finds the narrative with a score above 0.5.
+      Examples from Bethmage &amp; Zahner (2026b), Table 2.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How we measure them</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>By hand: FOMC press conferences</h3>
+        <p>Two annotators independently read all 723 paragraphs of the FOMC opening statements, in random order, and marked each of the twelve narratives as present or absent. They settled the few disagreements together. This is the benchmark.</p>
+        <a href="fomc.html">Explore the FOMC data →</a>
+      </div>
+      <div class="card">
+        <h3>By machine: New York Times articles</h3>
+        <p>For 38,748 articles we use MiniCheck, a fact-checking language model. For every paragraph it scores how well the text supports a claim such as
+          <em>“Supply chain issues have contributed to the rise in the current inflation rate.”</em>
+          An article contains a narrative if its best paragraph scores above 0.5. On the hand-coded FOMC benchmark, MiniCheck beat dictionaries, topic models and ChatGPT.</p>
+        <a href="nyt.html">Explore the NYT data →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Eleftherios Bethmage (Goethe University Frankfurt) &amp; Johannes Zahner (Leibniz University Hannover).
+  </div>
+</footer>
+
+<script src="js/stackchart.js"></script>
+<script src="js/narratives.js"></script>
+<script src="data/fomc_data.js"></script>
+<script src="data/nyt_data.js?v=2026-12-11"></script>
+<script src="js/taxonomy.js?v=2026-12-11b"></script>
+<script src="js/concept.js?v=2026-12-11b"></script>
+</body>
+</html>

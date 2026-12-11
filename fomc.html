@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FOMC narratives · Inflation Narratives</title>
+  <link rel="stylesheet" href="css/style.css?v=2026-12-11d">
+</head>
+<body>
+
+<header class="wrap site-nav">
+  <a class="brand" href="index.html">Inflation Narratives</a>
+  <nav>
+    <a href="narratives.html">What are narratives?</a>
+    <a href="fomc.html" aria-current="page">FOMC</a>
+    <a href="nyt.html">New York Times</a>
+  </nav>
+</header>
+
+<div class="wrap hero hero-sub">
+  <div class="eyebrow">2 · The Federal Reserve</div>
+  <h1>How the Fed explained rising inflation</h1>
+  <p class="lede">
+    We read every paragraph of every FOMC press-conference opening statement from 2019 to 2024
+    and hand-coded which inflation narratives it contains. <strong>Click a bar</strong> to read the paragraphs behind it.
+  </p>
+</div>
+
+<section id="fomc" class="tight">
+  <div class="wrap">
+    <div class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>Inflation narratives in FOMC press conferences, 2019–2024</h3>
+          <div class="sub chart-sub">Paragraphs containing each narrative, per press conference</div>
+        </div>
+        <div class="segmented" data-role="mode" role="group" aria-label="Time resolution">
+          <button type="button" data-mode="meeting" aria-pressed="true">Per press conference</button>
+          <button type="button" data-mode="quarter" aria-pressed="false">Quarterly</button>
+        </div>
+      </div>
+
+      <ul class="legend" aria-label="Narratives (click to show or hide)"></ul>
+
+      <div class="chart">
+        <div class="tooltip" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="chart-foot">
+        <span>Source: hand-coded FOMC press-conference opening statements, 49 press conferences, 723 paragraphs. A paragraph can contain several narratives.</span>
+        <details>
+          <summary>Show data table</summary>
+          <div class="table-scroll"><table class="data-table"></table></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="card detail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="two-col">
+      <div class="card">
+        <h3>The data</h3>
+        <p>One row per paragraph of each press-conference opening statement: date, paragraph number, twelve 0/1 narrative indicators and the full text. Two annotators coded all paragraphs independently, in random order.</p>
+        <a class="btn" href="data/fomc_paragraphs.csv" download>Download CSV</a>
+      </div>
+      <div class="card">
+        <h3>The finding</h3>
+        <p>The Fed mostly explained inflation with supply-side stories: supply chains, labor shortages, the pandemic and energy prices. When the Fed stresses a narrative in a press conference, NYT coverage of that narrative rises, and household inflation expectations follow.</p>
+        <p class="muted">Bethmage &amp; Zahner (2026), <em>Tracing the Spread of Inflation Narratives</em>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Eleftherios Bethmage (Goethe University Frankfurt) &amp; Johannes Zahner (Leibniz University Hannover).
+    Transcripts: Board of Governors of the Federal Reserve System.
+  </div>
+</footer>
+
+<script src="js/stackchart.js"></script>
+<script src="js/narratives.js"></script>
+<script src="data/fomc_data.js"></script>
+<script src="js/fomc.js?v=2026-12-11b"></script>
+</body>
+</html>
