@@ -112,7 +112,7 @@
 
   function tipHtml(r) {
     return `<div class="t-title">${esc(r.label)}</div>` +
-      `<div class="t-sub">Contribution to PCE inflation</div>` +
+      `<div class="t-sub">Contribution to PCE inflation (y/y)</div>` +
       `<div class="t-row"><span class="swatch" style="background:${C_DEM}"></span>Demand-driven<span class="v">${n2(r.dem)} pp</span></div>` +
       `<div class="t-row"><span class="swatch" style="background:${C_SUP}"></span>Supply-driven<span class="v">${n2(r.sup)} pp</span></div>` +
       `<div class="t-sub">NYT narrative mentions</div>` +
@@ -148,8 +148,9 @@
     const y1 = linear(infMin, infMax, T1 + PH, T1);
     const y2 = linear(0, cntMax, T2 + PH, T2);
 
-    s.append(svg("text", { class: "panel-title", x: M.left, y: T1 - 14 }, "What drove inflation: contribution to PCE inflation, percentage points"));
-    s.append(svg("text", { class: "panel-title", x: M.left, y: T2 - 14 }, `What the NYT said: narrative mentions per ${RES[res].unit}`));
+    const narrow = W < 560, tx = narrow ? 8 : M.left;
+    s.append(svg("text", { class: "panel-title", x: tx, y: T1 - 14 }, narrow ? "What drove inflation (PCE, y/y, pp)" : "What drove inflation: contribution to PCE inflation (y/y), pp"));
+    s.append(svg("text", { class: "panel-title", x: tx, y: T2 - 14 }, narrow ? `What the NYT said (mentions per ${RES[res].unit})` : `What the NYT said: narrative mentions per ${RES[res].unit}`));
     const g = svg("g");
     axisY(g, y1, infMin, infMax, 1, M.left, W - M.right, v => String(v));
     axisY(g, y2, 0, cntMax, cntStep, M.left, W - M.right, v => fmt(v));
@@ -217,7 +218,7 @@
         g.append(svg("line", { class: v === 0 ? "zero" : "gridline", x1: x(v), x2: x(v), y1: oy + M.top, y2: oy + M.top + PH }));
         g.append(svg("text", { class: "tick", x: x(v), y: oy + M.top + PH + 18, "text-anchor": "middle" }, String(v)));
       }
-      g.append(svg("text", { class: "axis-label", x: (ox + M.left + ox + PW - M.right) / 2, y: oy + M.top + PH + 38, "text-anchor": "middle" }, "Contribution to PCE inflation, percentage points"));
+      g.append(svg("text", { class: "axis-label", x: (ox + M.left + ox + PW - M.right) / 2, y: oy + M.top + PH + 38, "text-anchor": "middle" }, "Contribution to PCE inflation (y/y), percentage points"));
       s.append(g);
       const layer = svg("g");
       data.forEach((r, i) => {

@@ -15,8 +15,9 @@ Sys.setlocale("LC_ALL", "en_US.UTF-8")
 
 src <- Sys.getenv(
   "FOMC_MANUAL_CSV",
-  "/Users/johanneszahner/Research/Narratives NYT/_Paper 1 - Fed/02 - Data/2025-04/manual.csv"
+  "~/Research/Narratives NYT/_Paper 1 - Fed/02 - Data/2025-04/manual.csv"
 )
+src <- path.expand(src)
 
 d <- read_csv(src, show_col_types = FALSE)
 

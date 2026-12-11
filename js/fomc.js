@@ -7,7 +7,7 @@
   const NARR = window.NARRATIVE_BY_KEY;
   const UNSCHEDULED = new Set(["2020-03-03", "2020-03-15"]);
   const EVENTS = [
-    { date: "2020-03-01", label: "Start of Covid-19" },
+    { date: "2020-03-01", label: "Start of COVID-19" },
     { date: "2022-02-24", label: "Russia invades Ukraine" }
   ];
 

@@ -57,11 +57,11 @@
     <h2>What is an economic narrative?</h2>
     <blockquote class="epigraph">
       “A narrative is a special kind of story […] told with the intention to understand the world and to interpret some data, event or action.”
-      <cite>Roos and Reccius (2024), Narratives in economics, <em>Journal of Economic Surveys</em></cite>
+      <cite>Roos and Reccius (2024, p. 13), Narratives in economics, <em>Journal of Economic Surveys</em> 38(2): 303–341</cite>
     </blockquote>
     <p class="section-intro">
       A story puts topics in time order. A narrative adds the cause: it says <em>why</em> one thing led to another.
-      Knowing the cause lets people predict what comes next, so narratives shape expectations.
+      Knowing the cause lets people predict what comes next, so narratives can shape expectations.
     </p>
     <div class="ladder">
       <div class="card">
@@ -157,11 +157,12 @@
 
 <section id="taxonomy">
   <div class="wrap">
+    <div class="eyebrow">Step 4</div>
     <h2>Twelve ways to explain inflation</h2>
     <p class="section-intro">
-      We use the twelve inflation narratives of
+      We use twelve inflation narratives from
       <a href="https://doi.org/10.1093/restud/rdag014">Andre et al. (2026)</a>,
-      who asked U.S. households and experts why inflation rose. The Fed never used three of them. The New York Times used all twelve.
+      who asked U.S. households and experts why inflation rose. The Fed never used three of them. The New York Times used all twelve, though Supply Shocks (misc.) only once.
       <strong>Click a narrative</strong> to read an example from the NYT.
     </p>
     <div class="card tax-card">
@@ -179,7 +180,7 @@
     <p class="fineprint tax-note">
       FOMC: hand-coded paragraphs of 49 press-conference opening statements, 2019–2024 (723 paragraphs).
       NYT: inflation-related articles 2011–2024 (38,748 articles) in which MiniCheck finds the narrative with a score above 0.5.
-      Examples from <a href="https://drive.google.com/file/d/1UbVyxAw8w5XqWjGLcFccsBmqG37UA_m2/view?usp=sharing" target="_blank" rel="noopener">Bethmage &amp; Zahner (2026b)</a>, Table 2.
+      Examples follow Table 2 of <a href="https://drive.google.com/file/d/1UbVyxAw8w5XqWjGLcFccsBmqG37UA_m2/view?usp=sharing" target="_blank" rel="noopener">Bethmage &amp; Zahner (2026b)</a>, quoted from the original articles.
     </p>
   </div>
 </section>
@@ -190,14 +191,14 @@
     <div class="two-col">
       <div class="card">
         <h3>By hand: FOMC press conferences</h3>
-        <p>Two annotators independently read all 723 paragraphs of the FOMC opening statements, in random order, and marked each of the twelve narratives as present or absent. They settled the few disagreements together. This is the benchmark.</p>
+        <p>Two annotators independently read all 723 paragraphs of the FOMC opening statements, in random order, and marked each of the twelve narratives as present or absent. Their codes agree almost perfectly (correlation 0.99), and they settled the few disagreements together. This is the benchmark.</p>
         <a href="fomc.html">Explore the FOMC data →</a>
       </div>
       <div class="card">
         <h3>By machine: New York Times articles</h3>
-        <p>For 38,748 articles we use MiniCheck, a fact-checking language model. For every paragraph it scores how well the text supports a claim such as
-          <em>“Supply chain issues have contributed to the rise in the current inflation rate.”</em>
-          An article contains a narrative if its best paragraph scores above 0.5. On the hand-coded FOMC benchmark, MiniCheck beat dictionaries, topic models and ChatGPT.</p>
+        <p>For 38,748 articles we use MiniCheck (Bespoke-MiniCheck-7B; <a href="https://aclanthology.org/2024.emnlp-main.499/" target="_blank" rel="noopener">Tang, Laban and Durrett, 2024</a>), a language model that checks whether a text supports a claim. For every paragraph it scores how well the text supports a claim such as
+          <em>“Global supply chain disruptions/bottlenecks have contributed to the rise in the current inflation rate.”</em>
+          An article contains a narrative if its best paragraph scores above 0.5. On the hand-coded FOMC benchmark, MiniCheck beat topic models and ChatGPT: average F1 score 0.81 (precision 0.77, sensitivity 0.87) across the six most frequent narratives, against 0.20 for ChatGPT (<a href="https://drive.google.com/file/d/1JSOvh4SgU3RwIMVV0ptMVerPapn3BMy-/view?usp=share_link" target="_blank" rel="noopener">Bethmage &amp; Zahner, 2026a</a>, Table 5).</p>
         <a href="nyt.html">Explore the NYT data →</a>
       </div>
     </div>
@@ -206,11 +207,11 @@
 
 <footer>
   <div class="wrap">
-    Eleftherios Bethmage (Goethe University Frankfurt) &amp; Johannes Zahner (Leibniz University Hannover).
+    Eleftherios Bethmage (Goethe University Frankfurt) &amp; Johannes Zahner (Leibniz University Hannover and Marburg Centre for Institutional Economics).
   </div>
 </footer>
 
-<script src="js/stackchart.js?v=2026-12-11k"></script>
+<script src="js/stackchart.js?v=2026-12-11r"></script>
 <script src="js/narratives.js?v=2026-12-11f"></script>
 <script src="data/fomc_data.js"></script>
 <script src="data/nyt_data.js?v=2026-12-11i"></script>

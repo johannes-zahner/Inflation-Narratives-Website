@@ -20,7 +20,7 @@ Sys.setlocale("LC_ALL", "en_US.UTF-8")
 
 src <- Sys.getenv(
   "NYT_NARRATIVE_CSV",
-  "/Users/johanneszahner/Research/Narratives NYT/_Paper 2 - Description/02 - Data/2026-03/nyt_par_clean_df.csv"
+  "~/Research/Narratives NYT/_Paper 2 - Description/02 - Data/2026-03/nyt_par_clean_df.csv"
 )
 include_headlines <- tolower(Sys.getenv("INCLUDE_HEADLINES", "true")) == "true"
 include_bylines <- tolower(Sys.getenv("INCLUDE_BYLINES", "false")) == "true"
@@ -31,6 +31,7 @@ narratives <- c(
   "Supply Chain Issues", "Labor Shortage", "Energy Crisis", "Supply Shocks (MISC)",
   "Pandemic Impact", "Russia-Ukraine War", "Inflation Expectations", "Price-Gouging"
 )
+src <- path.expand(src)
 
 d <- read_csv(src, show_col_types = FALSE)
 stopifnot(all(narratives %in% names(d)))

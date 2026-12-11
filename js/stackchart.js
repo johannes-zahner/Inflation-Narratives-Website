@@ -65,15 +65,23 @@
     }
     root.append(grid);
 
-    // event markers
+    // event markers: label right of the line, or left of it near the right edge;
+    // a label that would overlap an earlier one moves up one row.
+    const placed = [];
     (o.events || []).forEach(ev => {
       if (!periods.length || ev.date < periods[0].firstDate) return;
       const key = o.periodKeyOf(ev.date);
       const i = periods.findIndex(p => p.key >= key);
       if (i < 0) return;
       const x = Math.round(xBand(i)) + 0.5;
-      root.append(svg("line", { class: "marker-line", x1: x, x2: x, y1: M.top - 14, y2: M.top + ih }));
-      const t = svg("text", { class: "marker", x: x + 5, y: M.top - 5 });
+      const w = ev.label.length * 6.2;
+      const left = x + 5 + w > W - M.right;
+      const span = left ? [x - 5 - w, x - 5] : [x + 5, x + 5 + w];
+      const row = placed.some(p => p.row === 0 && span[0] < p.span[1] + 6 && span[1] > p.span[0] - 6) ? 1 : 0;
+      placed.push({ row, span });
+      root.append(svg("line", { class: "marker-line", x1: x, x2: x, y1: M.top - 14 - 13 * row, y2: M.top + ih }));
+      const t = svg("text", { class: "marker", x: left ? x - 5 : x + 5, y: M.top - 5 - 13 * row,
+        "text-anchor": left ? "end" : "start" });
       t.textContent = ev.label;
       root.append(t);
     });
@@ -232,7 +240,7 @@
   const dates = {
     MONTHS,
     parse,
-    long: iso => { const p = parse(iso); return `${p.d} ${MONTHS[p.m - 1]} ${p.y}`; },
+    long: iso => { const p = parse(iso); return `${MONTHS[p.m - 1]} ${p.d}, ${p.y}`; },
     short: iso => { const p = parse(iso); return `${p.d} ${MONTHS[p.m - 1].slice(0, 3)} ${p.y}`; },
     quarterKey: iso => { const p = parse(iso); return `${p.y}-Q${Math.ceil(p.m / 3)}`; },
     quarterLabel: k => { const [y, q] = k.split("-"); return `${q} ${y}`; },

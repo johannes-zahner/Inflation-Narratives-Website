@@ -14,8 +14,9 @@ suppressMessages({
 
 src <- Sys.getenv(
   "PCE_XLSX",
-  "/Users/johanneszahner/Research/Narratives NYT/_Paper 2 - Description/02 - Data/Supply-demand-pce-inflation.xlsx"
+  "~/Research/Narratives NYT/_Paper 2 - Description/02 - Data/Supply-demand-pce-inflation.xlsx"
 )
+src <- path.expand(src)
 
 d <- read_excel(src)
 month <- sprintf("%s-%02d", sub("m.*", "", d$time_month), as.integer(sub(".*m", "", d$time_month)))
